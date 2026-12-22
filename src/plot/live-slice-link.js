@@ -5,7 +5,7 @@ export const liveToken=hash=>/^#pqv-live=([a-f0-9]{32})$/.exec(hash)?.[1]??null;
 export function connectLiveSlice({local=window,onCatalog,onPending,onResult,onError,onClose,onStyle=()=>{}}){
  const token=liveToken(local.location.hash),embedded=local.parent!==local,peer=embedded?local.parent:local.opener,origin=local.location.origin;
  if(!token)return null;
- const samePage=()=>{try{const root=new URL("../PQViewer_3DXR/viewer3d/preview/",local.location.href).pathname;return !!peer&&!peer.closed&&peer.location.origin===origin&&[root,root+"index.html"].includes(peer.location.pathname);}catch(_){return false;}};
+ const samePage=()=>{try{return !!peer&&!peer.closed&&peer.location.origin===origin&&/\/viewer3d\/preview\/(?:index\.html)?$/.test(peer.location.pathname);}catch(_){return false;}};
  if(origin==="null"||!samePage()){onError("Open linked 2D plot from 3DXR on the same origin");return null;}
  const parentPath=peer.location.pathname;
  let closed=false,generation=0,selected=null,channels=[],timer=null;
