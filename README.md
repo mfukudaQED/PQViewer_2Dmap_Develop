@@ -82,3 +82,7 @@ Application code: MPL-2.0. See [LICENSE](LICENSE) and [third-party notices](THIR
 In standalone 2Dmap, choose the map component independently of glyph settings; choose magnitude-scaled or fixed vector lengths and magnitude-based or fixed colors. In the stable pairing with 3DXR plugin-preview-v2-09, use Slice → Show alongside 3D or Open linked 2D plot. The same-origin viewer forwards only the sampled plane in memory, without Field2D JSON. Changes to the plane refresh the plot while preserving its appearance. PNG/PDF/CSV export becomes available when the full-resolution result arrives. Direct Cube/FieldCube loading is performed in 3DXR, not standalone 2Dmap. Physical mobile devices and XR remain unverified for this integration.
 
 The Develop preview retains the stable Live Slice protocol and parent path validation. Connecting the independent Develop applications is a separate integration check.
+
+## AI integration (MCP client)
+
+Download the [standalone Pages MCP client ZIP](https://mfukudaqed.github.io/PQViewer_3DXR_Develop/downloads/pqviewer-pages-mcp-client.zip) after this Develop release is deployed. No Viewer repository clone is required. Configure your MCP stdio client using the included README; the client loads the two public Develop sites in an isolated browser and keeps user inputs and exports in the client-selected directories. See the [Japanese guide](https://mfukudaqed.github.io/PQViewer_3DXR_Develop/docs/guides/mcp-pages-client.ja.md).

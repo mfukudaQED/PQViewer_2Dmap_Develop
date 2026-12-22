@@ -17,7 +17,7 @@ const refs=Object.fromEntries([...panel.querySelectorAll("[id]")].map(e=>[e.id,e
 const controls=[...panel.querySelectorAll("[data-setting]")],base=defaultPlotSettings();
 let renderer=null,plot=null,plots=[],active=null,nextPlotId=0;
 let settings={...base},data=null,sourceId=0,revision=0,raw=null,sourceName="Synthetic demo",loadGeneration=0,exporting=false,popup=null,popupTimer=null;
-const linkedMode=!!liveToken(location.hash);let liveState={quality:"waiting",generation:0},liveStyleSink=null;
+const linkedMode=!!liveToken(location.hash);let liveState={quality:"waiting",generation:0},liveStyleSink=null,automationChannels=[],automationSelect=null;
 const say=s=>{status.textContent=s;};
 const fail=e=>say("Error: "+(e.message||String(e)));
 const option=(v,label=v)=>new Option(label,v);
@@ -532,7 +532,7 @@ refs.addAnnotation.onclick=()=>{if(active.annotations.length>=32)return;active.a
 refs.removeAnnotation.onclick=()=>{active.annotations.splice(active.annotationIndex,1);if(!active.annotations.length)active.annotations.push(newAnnotation());chooseAnnotation(Math.min(active.annotationIndex,active.annotations.length-1));renderAll();};
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 const stem=()=>sourceName.replace(/\.[^.]+$/,"").replace(/[^a-zA-Z0-9_-]/g,"-")||"plot";
-async function output(type,filename=null){
+async function output(type,filename=null,returnBlob=false){
  if(exporting||!data)return;if(linkedMode&&liveState.quality!=="full"){say("Wait for the current Full linked Slice");return;}exporting=true;saveActive();const expected=revision,expectedLive=liveState.generation;
  try{
   say("Preparing "+type.toUpperCase()+"…");
@@ -540,13 +540,13 @@ async function output(type,filename=null){
   if(cw<220||ch<180)throw Error("Increase output dimensions for multiplot");
   const layers=[],canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");ctx.fillStyle=settings.figureBackground;ctx.fillRect(0,0,w,h);
   for(let i=0;i<plots.length;i++){const p=plots[i],deadline=performance.now()+15000,x=positions.get(p).col*(cw+gapX),y=positions.get(p).row*(ch+gapY);
-   while(!p.renderer.render()){if(revision!==expected||performance.now()>deadline)throw Error("Plot changed or contour rendering timed out");await new Promise(r=>setTimeout(r,20));}
+   while(!p.renderer.prepareContours().contourReady){if(revision!==expected||performance.now()>deadline)throw Error("Plot changed or contour rendering timed out");await new Promise(r=>setTimeout(r,20));}
    if(type==="pdf"){layers.push({...p.renderer.exportLayers({width:cw,height:ch}),x,y});}
    else{const png=await p.renderer.export("png",{width:cw,height:ch}),img=await createImageBitmap(png);ctx.drawImage(img,x,y);img.close();}
   }
   const blob=type==="pdf"?await hybridPDF(layers,w,h,widthMM,settings.figureBackground):await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("PNG encoding failed")),"image/png"));
-  if(expected!==revision||linkedMode&&(liveState.quality!=="full"||liveState.generation!==expectedLive))throw Error("Plot changed during export");download(blob,filename||stem()+"."+type);say("Exported "+type.toUpperCase());return true;
- }catch(e){fail(e);}finally{exporting=false;}
+  if(expected!==revision||linkedMode&&(liveState.quality!=="full"||liveState.generation!==expectedLive))throw Error("Plot changed during export");if(returnBlob)return blob;download(blob,filename||stem()+"."+type);say("Exported "+type.toUpperCase());return true;
+ }catch(e){fail(e);if(returnBlob)throw e;}finally{exporting=false;}
 }
 $("png").onclick=()=>{stopPlayback();output("png");};$("pdf").onclick=()=>{stopPlayback();output("pdf");};
 refs.csv.onclick=()=>{if(linkedMode&&liveState.quality!=="full"){say("Wait for the current Full linked Slice");return;}const m=data&&getMap(data,settings.mapSource);if(m)download(new Blob([gridCSV(m)],{type:"text/csv"}),stem()+".csv");else say("No map data to export");};
@@ -587,7 +587,7 @@ function startLinkedPlot(){
  let pendingStyle=null,lastStyle=null;
  const link=connectLiveSlice({
   onStyle(value){try{pendingStyle=styleOnly(checkedSettings({...settings,...value}));}catch(e){say("Linked style not restored: "+e.message);}},
-  onCatalog(channels,selected){select.replaceChildren(...channels.map(c=>option(c.id,c.label)));select.value=selected;select.disabled=false;dock.disabled=false;},
+  onCatalog(channels,selected){automationChannels=channels.map(({id,label})=>({id,label}));select.replaceChildren(...channels.map(c=>option(c.id,c.label)));select.value=selected;select.disabled=false;dock.disabled=false;},
   onPending(quality,generation){setState("pending",generation,quality==="preview"?"Updating preview…":"Updating full Slice…");},
   onResult(d,quality,generation,thinning){
    // Preserve the plot's settings and viewport; never add frames to the dataset list.
@@ -603,6 +603,50 @@ function startLinkedPlot(){
   onError(message){setState("error",liveState.generation,"Linked Slice unavailable: "+message);},
   onClose(){select.disabled=true;dock.disabled=true;liveStyleSink=null;setState("closed",liveState.generation,"Disconnected · last image is not current");}
  });
- select.onchange=()=>link?.select(select.value);dock.onclick=()=>link?.dock();
+ automationSelect=id=>link?.select(id);select.onchange=()=>automationSelect(select.value);dock.onclick=()=>link?.dock();
  if(link)liveStyleSink=()=>{const value=styleOnly(settings),key=JSON.stringify(value);if(key!==lastStyle){lastStyle=key;link.style(value);}};
 }
+
+
+// Typed automation adapter; all science and export use the existing plot owner.
+const automationKeys=new Set(["mapSource","showMap","colormapId","rangeMode","min","max","normalization","reverse","contours","count","manualLevels","zeroContour","showGlyphs","tensorMode","glyphScale","glyphNormalize","glyphColorMode","glyphColor","glyphOpacity","glyphWidth","glyphHeads","glyphRange","glyphMin","glyphMax","showAtoms","atomLabel","showAxes","xLabel","yLabel","axisRange","xMin","xMax","yMin","yMax","xScale","yScale","xTicks","yTicks","showMapBar","showGlyphBar","exportWidth","exportHeight","pdfWidthMM"]);
+function automationInspect(){
+ const d=data?.descriptor;
+ return {revision,linked:linkedMode,live:{...liveState},channels:automationChannels.map(c=>({...c})),
+  data:d?{quantity:d.quantity,unit:d.unit,dimensions:d.dimensions,statistics:d.statistics,glyphCount:d.glyphs?.length||0}:null,
+  settings:Object.fromEntries([...automationKeys].filter(k=>Object.hasOwn(settings,k)).map(k=>[k,settings[k]]))};
+}
+function automationGuard(expectedRevision){
+ if(!Number.isInteger(expectedRevision)||revision!==expectedRevision)throw Error("Plot revision changed");
+ if(exporting||!data||linkedMode&&liveState.quality!=="full")throw Error("Plot not ready");
+}
+const automation={
+ inspect:automationInspect,
+ configure(patch,expectedRevision){
+  automationGuard(expectedRevision);
+  if(!patch||typeof patch!=="object"||Array.isArray(patch)||Object.keys(patch).some(k=>!automationKeys.has(k)||!Object.hasOwn(base,k)))throw Error("Unsupported plot setting");
+  if(patch.mapSource!==undefined&&!getMap(data,patch.mapSource)&&patch.mapSource!=="none")throw Error("Map channel unavailable");
+  if(!change(patch))throw Error("Plot settings rejected");
+  return automationInspect();
+ },
+ selectChannel(id,expectedRevision){
+  automationGuard(expectedRevision);
+  if(!linkedMode||typeof automationSelect!=="function"||!automationChannels.some(c=>c.id===id))throw Error("Linked channel unavailable");
+  automationSelect(id);
+  return {requested:id,previousGeneration:liveState.generation};
+ },
+ async exportArtifact(format,expectedRevision){
+  automationGuard(expectedRevision);
+  if(!["png","pdf"].includes(format))throw Error("Unsupported export format");
+  const blob=await output(format,null,true);
+  if(!(blob instanceof Blob)||blob.size===0||blob.size>24*1024*1024)throw Error("Export unavailable or too large");
+  const mimeType=format==="pdf"?"application/pdf":"image/png";
+  if(blob.type!==mimeType)throw Error("Unexpected export format");
+  const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=()=>reject(Error("Artifact read failed"));r.readAsDataURL(blob);});
+  return {mimeType,bytes:blob.size,data};
+ }
+};
+Object.defineProperty(window,"PQViewer2DAutomation",{value:Object.freeze(automation)});
+
+import {registerPlotWebMCP} from "./src/plot/webmcp.js";
+registerPlotWebMCP(automation,async(format,expectedRevision)=>{automationGuard(expectedRevision);if(!["png","pdf"].includes(format))throw Error("Unsupported format");if(await output(format)!==true)throw Error("Export failed");return {format,downloadRequested:true};}).then(status=>{window.PQViewerWebMCP=status;}).catch(()=>{window.PQViewerWebMCP={supported:true,registrationFailed:true};});

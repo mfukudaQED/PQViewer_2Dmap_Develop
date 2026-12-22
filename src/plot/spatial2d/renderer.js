@@ -543,14 +543,8 @@ export class SpatialPlot2DBackend {
  cancelContour(){if(this.contourWorker){this.contourWorker.terminate();this.contourWorker=null;}this.pendingContour=null;this.contourFailure=null;}
  acceptContours(key,packed){const segments=[];for(let i=0;i<packed.length;i+=5)segments.push({a:[packed[i],packed[i+1]],b:[packed[i+2],packed[i+3]],level:packed[i+4]});this.segments=joinContourSegments(segments);this.segmentKey=key;}
  schedule(){if(this.raf)return;this.raf=requestAnimationFrame(()=>{this.raf=0;try{this.render();}catch(e){this.completedRevision=null;this.target.dispatchEvent(new CustomEvent("plot-error",{detail:e.message}));}});}
- render(){
-  if(!this.spec)return false;const w=this.target.clientWidth,h=this.target.clientHeight;
-  if(w<220||h<180){this.completedRevision=null;return false;}
-  const started=performance.now();let rasterMs=0,overlayMs=0,axesMs=0;
-  const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(MAX_PIXELS/(w*h)));
-  const W=Math.max(1,Math.floor(w*ratio)),H=Math.max(1,Math.floor(h*ratio)),L=layout(this.geo.bounds,w,h,this.spec.aspect,this.spec.view,this.spec.presentation,this.spec.glyphs?.colorScale,this.geo,this.spec.colorScale,this.data.descriptor.quantity);
-  const sizeKey=JSON.stringify([w,h,W,H,this.spec.aspect,this.spec.view,L.rect,L.maps.map(a=>[a.log,a.base]),L.bounds,this.spec.presentation?.axisRange==="fixed"?[this.spec.presentation.xMin,this.spec.presentation.xMax,this.spec.presentation.yMin,this.spec.presentation.yMax]:null]),resized=this.raster.width!==W||this.raster.height!==H;
-  if(resized){resizeCanvas(this.raster,W,H);resizeCanvas(this.lines,W,H);}
+ prepareContours(){
+  if(!this.spec)throw Error("No committed plot");
   const scale=this.spec.colorScale,levels=contourLevels(scale,this.spec.contours.count,this.spec.contours.manual);
   if(this.spec.contours.zero&&scale.resolvedMin!==null&&scale.resolvedMin<=0&&scale.resolvedMax>=0&&!levels.includes(0))levels.push(0);
   const segmentKey=JSON.stringify([this.spec.fieldId,this.spec.fieldRevision,levels]);
@@ -571,6 +565,18 @@ export class SpatialPlot2DBackend {
    }
   }else if(this.pendingContour)this.cancelContour();
   const contourReady=!this.spec.contours.visible||this.segmentKey===segmentKey;
+  return {segmentKey,contourReady};
+ }
+ flushExport(revision=this.revision){if(this.revision!==revision||!this.prepareContours().contourReady)throw Error("Current export revision not ready");}
+ render(){
+  if(!this.spec)return false;const w=this.target.clientWidth,h=this.target.clientHeight;
+  if(w<220||h<180){this.completedRevision=null;return false;}
+  const started=performance.now();let rasterMs=0,overlayMs=0,axesMs=0;
+  const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(MAX_PIXELS/(w*h)));
+  const W=Math.max(1,Math.floor(w*ratio)),H=Math.max(1,Math.floor(h*ratio)),L=layout(this.geo.bounds,w,h,this.spec.aspect,this.spec.view,this.spec.presentation,this.spec.glyphs?.colorScale,this.geo,this.spec.colorScale,this.data.descriptor.quantity);
+  const sizeKey=JSON.stringify([w,h,W,H,this.spec.aspect,this.spec.view,L.rect,L.maps.map(a=>[a.log,a.base]),L.bounds,this.spec.presentation?.axisRange==="fixed"?[this.spec.presentation.xMin,this.spec.presentation.xMax,this.spec.presentation.yMin,this.spec.presentation.yMax]:null]),resized=this.raster.width!==W||this.raster.height!==H;
+  if(resized){resizeCanvas(this.raster,W,H);resizeCanvas(this.lines,W,H);}
+  const scale=this.spec.colorScale,{segmentKey,contourReady}=this.prepareContours();
   const rkey=JSON.stringify([sizeKey,this.spec.fieldId,this.spec.fieldRevision,scale,this.spec.showMap,this.spec.glyphs?.colorScale,L.presentation?.figureBackground,L.presentation?.plotBackground,barLayout(L.rect,scale,this.spec.glyphs?.colorScale,L.presentation,L.margin).map(b=>[b.x,b.y,b.h,b.width])]);
   if(resized||rkey!==this.rasterKey){const t=performance.now();raster(this.raster,L,this.geo,this.data.arrays,scale,ratio,this.spec.glyphs?.colorScale,this.spec.showMap!==false);this.rasterKey=rkey;this.counts.raster++;rasterMs=performance.now()-t;}
   const okey=JSON.stringify([sizeKey,segmentKey,this.spec.contours,contourReady,this.spec.atoms,this.spec.glyphs,this.spec.linkedSelection]);
@@ -582,7 +588,7 @@ export class SpatialPlot2DBackend {
  flush(revision=this.revision){if(this.raf){cancelAnimationFrame(this.raf);this.raf=0;}if(!this.render()||this.completedRevision!==revision)throw Error("Current revision not rendered");}
  pick(x,y){if(!this.L||this.completedRevision!==this.revision)return null;const r=this.L.rect;if(x<r.x||x>r.x+r.w||y<r.y||y>r.y+r.h)return null;const [u,v]=this.L.inverse(x,y);return {u,v,value:sampleGrid(this.geo,this.data.arrays.values,this.data.arrays.mask,u,v)};}
  exportLayers(options={}){
-  const revision=options.revision??this.revision;this.flush(revision);
+  const revision=options.revision??this.revision;this.flushExport(revision);
   const w=options.width??this.target.clientWidth,h=options.height??this.target.clientHeight;
   if(!Number.isInteger(w)||!Number.isInteger(h)||w<220||h<180||w*h>MAX_EXPORT_PIXELS)throw Error("Invalid export dimensions");
   const spec=structuredClone(this.spec),data=this.data,g=this.geo,L=layout(g.bounds,w,h,spec.aspect,spec.view,spec.presentation,spec.glyphs?.colorScale,g,spec.colorScale,data.descriptor.quantity),layer=makeCanvas(),svg=el("svg");
@@ -591,7 +597,7 @@ export class SpatialPlot2DBackend {
   return {raster:layer,svg,width:w,height:h};
  }
  async export(format="png",options={}){
-  if(format!=="png")throw Error("Only PNG is implemented");if(this.data?.descriptor.source?.quality==="preview")throw Error("Wait for full slice before export");const revision=options.revision??this.revision;this.flush(revision);
+  if(format!=="png")throw Error("Only PNG is implemented");if(this.data?.descriptor.source?.quality==="preview")throw Error("Wait for full slice before export");const revision=options.revision??this.revision;this.flushExport(revision);
   const w=options.width??this.target.clientWidth,h=options.height??this.target.clientHeight;
   if(!Number.isInteger(w)||!Number.isInteger(h)||w<220||h<180||w*h>MAX_EXPORT_PIXELS)throw Error("Export dimensions outside 8,000,000 pixel budget");
   const spec=structuredClone(this.spec),data=this.data,g=this.geo,L=layout(g.bounds,w,h,spec.aspect,spec.view,spec.presentation,spec.glyphs?.colorScale,g,spec.colorScale,data.descriptor.quantity),out=makeCanvas(),layer=makeCanvas(),overlay=makeCanvas(),svg=el("svg");

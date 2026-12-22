@@ -41,3 +41,7 @@ DevelopのGitHub PagesはDevelopリポジトリのmainをpush後、Settings → 
 2Dmap単独でもカラーマップ成分を選び、glyphとは独立に設定可能。ベクトルの長さは大きさ比例／一定長、色は大きさ／固定色を選択できる。対応3DXR plugin-preview-v2-09のSliceからShow alongside 3DまたはOpen linked 2D plotを選ぶと、同一originの2Dmapが中間Field2D JSONなしで断面を受信し、作図設定を保持して追従する。本解像度確定後にPNG/PDF/CSV出力可能。Cube/FieldCube自体の読込は3DXR側で行う。モバイル実機・XRでの連携は未確認。
 
 Developは従来のLive Sliceプロトコルと親ページ検証を保持する。独立したDevelop同士の接続確認は別工程とする。
+
+## AI連携（MCPクライアント）
+
+本Develop版の公開後に、[独立Pages MCPクライアントZIP](https://mfukudaqed.github.io/PQViewer_3DXR_Develop/downloads/pqviewer-pages-mcp-client.zip)を利用できます。Viewer本体のcloneは不要です。同梱READMEに従ってMCP stdio対応クライアントに登録し、隔離ブラウザ内で公開Developの3DXR・2Dmapを操作します。ユーザーの入力・出力はクライアントで許可したディレクトリ内に保持します。[日本語ガイド](https://mfukudaqed.github.io/PQViewer_3DXR_Develop/docs/guides/mcp-pages-client.ja.md)を参照してください。
