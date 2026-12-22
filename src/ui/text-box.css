@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: MPL-2.0 — C1 Text box inspector. */
+#controlPanel .pqShellContent .grp.pqTextBox{padding:6px;container-type:inline-size}
+#controlPanel .pqTextBox>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqTextBox>h4 .grpToggle{display:none!important}
+#controlPanel .pqTextBox>h4>.helpBtn{display:inline-grid;place-items:center;padding:0;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqTextBox>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqTextBox .pqTextBoxTabs{display:flex;gap:2px;padding:2px;flex-wrap:wrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px}
+#controlPanel .pqTextBox .pqTextBoxTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqTextBox .pqTextBoxTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqTextBox>.grid[data-pqv-text-box-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqTextBox .pqvTextBoxToolbar,#controlPanel .pqTextBox .pqvTextBoxSection{display:grid;gap:5px;min-width:0}
+#controlPanel .pqTextBox .pqvTextBoxToolbar{padding:2px 3px 6px;border-bottom:1px solid var(--pqv-ui-line,#e3deee)}
+#controlPanel .pqTextBox .pqvTextBoxActions,#controlPanel .pqTextBox .pqvTextBoxPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
+#controlPanel .pqTextBox :is(.pqvTextBoxToolbar,.pqvTextBoxSection)>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8.5em);align-items:center;gap:5px;min-width:0;overflow-wrap:anywhere}
+#controlPanel .pqTextBox :is(.pqvTextBoxToolbar,.pqvTextBoxSection)>label:has(>select,>input[type=text]){grid-template-columns:minmax(0,4em) minmax(0,1fr)}
+#controlPanel .pqTextBox .pqvTextBoxPair>label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px;min-width:0}
+#controlPanel .pqTextBox label>:is(select,input:not([type=checkbox])){box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px}
+#controlPanel .pqTextBox label>input[type=color]{width:3em;height:2.05em;padding:3px}
+#controlPanel .pqTextBox label>input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#controlPanel .pqTextBox label>input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}
+#controlPanel .pqTextBox .pqvTextBoxSection>label:has(>input[type=checkbox]){display:flex;align-items:center;gap:5px;min-height:2.05em}
+#controlPanel .pqTextBox input[type=checkbox]{accent-color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqTextBox [hidden]{display:none!important}
+#controlPanel:not(.pqNavActive) .pqTextBox .pqTextBoxTabs{display:flex!important}
+@container(max-width:235px){#controlPanel .pqTextBox .pqvTextBoxSection>label:not(:has(>select,>input[type=text])){grid-template-columns:minmax(0,1fr) minmax(0,55%)}}
+@media(pointer:coarse){
+ #controlPanel .pqTextBox :is(.pqTextBoxTabs>button,.pqvTextBoxActions>button,label>select,label>input:not([type=checkbox]),.pqvTextBoxSection>label:has(>input[type=checkbox])){min-height:44px}
+}
+#controlPanel .pqTextBox .pqvTextBoxSection>label:has(>input[type=color]){grid-template-columns:minmax(0,5em) auto;justify-content:start}
+#controlPanel .pqTextBox .pqvTextBoxSection>label.pqvTextBoxContentRow:has(>input[type=text]){grid-template-columns:minmax(0,1fr)}

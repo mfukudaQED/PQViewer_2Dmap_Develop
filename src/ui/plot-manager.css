@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: MPL-2.0 — shared inspector conventions. */
+#controlPanel .pqShellContent .grp.pqPlotManager{padding:6px;container-type:inline-size}
+#controlPanel .pqShellContent .pqPlotManager>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqPlotManager>h4 .grpToggle,#controlPanel .pqPlotManager .subTitle .subToggle{display:none!important}
+#controlPanel .pqPlotManager>h4>.helpBtn{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqPlotManager .pqPlotTabs{display:flex;gap:2px;padding:2px;flex-wrap:nowrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px;overflow:auto;scrollbar-width:thin}
+#controlPanel .pqPlotManager .pqPlotTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqPlotManager .pqPlotTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqPlotManager>.grid[data-pqv-plot-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqPlotManager .pqvPlotSection{display:flex;flex-direction:column;gap:6px;padding-inline:1px;min-width:0;box-sizing:border-box}
+#controlPanel .pqPlotManager .pqvPlotSection[hidden],#controlPanel .pqPlotManager [hidden]{display:none!important}
+#controlPanel .pqPlotManager .subgrp{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:0;margin:0;border:0!important;background:transparent!important;flex-basis:auto;min-width:0}
+#controlPanel .pqPlotManager .subTitle{box-sizing:border-box;display:block;border:0!important;background:transparent!important;padding:0;color:var(--pqv-ui-ink,#19172c);font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;cursor:default}
+#controlPanel .pqPlotManager .pqvPlotSplit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#controlPanel .pqPlotManager .pqvPlotCaption:not(.pqFramedMajorTitle){font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;margin:0;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqPlotManager .pqvPlotActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+#controlPanel .pqPlotManager .subgrp>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9em);align-items:center;gap:5px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqPlotManager .subgrp>label>:is(input,select){box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px}
+#controlPanel .pqPlotManager .pqvPlotPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
+#controlPanel .pqPlotManager .pqvPlotPair>label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px;align-items:center;min-width:0;white-space:nowrap}
+#controlPanel .pqPlotManager .pqvPlotPair input{min-width:0;width:100%;box-sizing:border-box;text-align:center;font-variant-numeric:tabular-nums;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;min-height:2.05em}
+#controlPanel .pqPlotManager .pqvPlotActions>button,#controlPanel .pqPlotManager .pqvPlotPrimary{min-height:2.05em;box-sizing:border-box;border-radius:7px;font-weight:650;line-height:1.25;padding:4px 7px;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqPlotManager button:disabled{opacity:.5;cursor:not-allowed}
+#controlPanel .pqPlotManager .pqPlotDetailNote{margin:3px 0;color:var(--pqv-ui-muted,#4d465b)}
+@container(max-width:235px){#controlPanel .pqPlotManager .pqPlotTabs{flex-wrap:wrap}#controlPanel .pqPlotManager .pqPlotTabs>button{flex:1 0 auto}#controlPanel .pqPlotManager .subgrp>label{grid-template-columns:minmax(0,1fr) minmax(0,7.5em)}}
+@media(pointer:coarse){#controlPanel .pqPlotManager .pqPlotTabs>button,#controlPanel .pqPlotManager .pqvPlotPrimary,#controlPanel .pqPlotManager .pqvPlotActions>button,#controlPanel .pqPlotManager .subgrp label>:is(input,select){min-height:44px}}
+#controlPanel:not(.pqNavActive) .pqPlotManager .pqPlotTabs{display:flex!important}
+#controlPanel .pqPlotManager>h4>.helpBtn{display:inline-grid;place-items:center;padding:0}
+#controlPanel .pqPlotManager>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqPlotManager .pqvPlotCount,#controlPanel .pqPlotManager .pqvPlotNote{font-size:calc(var(--uiFontSize,14px)*.90);line-height:1.38;color:var(--pqv-ui-muted,#4d465b);overflow-wrap:anywhere;margin:0}
+#controlPanel .pqPlotManager .pqvPlotSection>label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;min-width:0}
+#controlPanel .pqPlotManager .pqvPlotSection>label>select{min-width:0;width:100%;max-width:100%;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px}
+#controlPanel .pqPlotManager .pqvPlotPrimary{background:var(--pqv-ui-soft,#f3ebff)!important;color:var(--pqv-ui-strong,#5b2f98)!important;border-color:var(--pqv-ui-line,#dacaed)!important}
+#controlPanel .pqPlotManager #plotList{padding:3px;border:1px solid var(--line,#d6d7e9);border-radius:7px;background:transparent;max-height:150px}
+#controlPanel .pqPlotManager .plotRow{display:block;border:none;padding:0;margin:0}
+#controlPanel .pqPlotManager .plotRow button{display:block;width:100%;min-width:0;min-height:2.05em;padding:4px 6px;border:0!important;background:transparent;box-shadow:none;border-radius:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqPlotManager .plotRow button[aria-pressed=true]{background:var(--pqv-ui-soft,#f3ebff);color:var(--pqv-ui-strong,#5b2f98);font-weight:650}
+#controlPanel .pqPlotManager .pqvPlotActions>button{flex:1 1 auto;white-space:nowrap}
+#controlPanel .pqPlotManager .subgrp>label:has(>input[type=checkbox]),#controlPanel .pqPlotManager .pqvPlotShares>label{display:flex;align-items:center;justify-content:flex-start;gap:5px;min-width:0;white-space:normal}
+#controlPanel .pqPlotManager label>input[type=checkbox]{width:auto;min-height:0;flex:none;accent-color:var(--pqv-ui-accent,#7226dc);margin:0}
+#controlPanel .pqPlotManager .pqvPlotShares{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center}
+#controlPanel .pqPlotManager .pqvPlotShares>label{min-height:2.05em}
+#controlPanel .pqPlotManager .pqvPlotPair>label{font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqPlotManager .subgrp>label:has(>[data-setting$=Font]),#controlPanel .pqPlotManager .subgrp>label:has(>[data-setting=title],>[data-setting=panelLabel]){grid-template-columns:minmax(44px,auto) minmax(0,1fr)}
+#controlPanel .pqPlotManager .pqvPlotSection[hidden],#controlPanel .pqPlotManager [hidden]{display:none!important}
+@container(max-width:235px){#controlPanel .pqPlotManager .pqvPlotPair>label{font-size:calc(var(--uiFontSize,14px)*.86);gap:3px}}
+@media(pointer:coarse){#controlPanel .pqPlotManager .plotRow button,#controlPanel .pqPlotManager .pqvPlotSection>label>select,#controlPanel .pqPlotManager .pqvPlotShares>label,#controlPanel .pqPlotManager .subgrp>label:has(>input[type=checkbox]){min-height:44px}}
+@media(pointer:coarse){#controlPanel .pqPlotManager label>input[type=checkbox]{min-height:0}}
+/* A fixed label track aligns the three coordinate pairs without changing row height. */
+#controlPanel .pqPlotManager .pqvPlotPair>label{grid-template-columns:4.35em minmax(0,1fr)}
+#controlPanel .pqPlotManager .subgrp>label:has(>[data-setting$=Size]){grid-template-columns:minmax(44px,auto) minmax(0,1fr)}
+#controlPanel .pqPlotManager .subgrp>label>[data-setting$=Size]{max-width:8em}
+@media(pointer:coarse){#controlPanel .pqPlotManager .pqvPlotPair input{min-height:44px}}

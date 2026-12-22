@@ -1,0 +1,35 @@
+/* SPDX-License-Identifier: MPL-2.0 — C1 Animation / Playback inspector. */
+#controlPanel .pqShellContent .grp.pqAnimationPanel{padding:6px;container-type:inline-size}
+#controlPanel .pqAnimationPanel>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqAnimationPanel>h4 .grpToggle{display:none!important}
+#controlPanel .pqAnimationPanel>h4>.helpBtn{display:inline-grid;place-items:center;padding:0;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqAnimationPanel>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqAnimationPanel .pqAnimationPanelTabs{display:flex;gap:2px;padding:2px;flex-wrap:wrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px}
+#controlPanel .pqAnimationPanel .pqAnimationPanelTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqAnimationPanel .pqAnimationPanelTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqAnimationPanel>.grid[data-pqv-animation-panel-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqAnimationPanel .pqvAnimationPanelSection{display:grid;gap:5px;min-width:0}
+#controlPanel .pqAnimationPanel .pqvAnimationTransport{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.55fr) repeat(2,minmax(0,1fr));gap:3px;min-width:0}
+#controlPanel .pqAnimationPanel .pqvAnimationTransport>button{min-width:0;min-height:max(28px,2.15em);padding:3px 2px;overflow-wrap:anywhere;line-height:1.25;white-space:normal}
+#controlPanel .pqAnimationPanel #animExport{
+ background:var(--pqv-ui-soft,#f2ecff)!important;color:var(--pqv-ui-strong,#5b2f98)!important;border-color:var(--pqv-ui-line,#dacaed)!important;font-weight:650
+}
+#controlPanel .pqAnimationPanel #animExport{justify-self:stretch;width:auto;max-width:100%;min-height:2.05em;border-radius:7px;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqAnimationPanel .pqvAnimationScrubber{display:grid;grid-template-columns:minmax(0,1fr) 7ch;gap:5px;align-items:center;min-width:0}
+#controlPanel .pqAnimationPanel #animStatus{grid-column:2;grid-row:1;justify-self:end;color:var(--pqv-ui-muted,#4d465b);font-variant-numeric:tabular-nums;white-space:nowrap}
+#controlPanel .pqAnimationPanel #animFrame{grid-column:1;grid-row:1;box-sizing:border-box;width:100%;min-width:0;min-height:2em;margin:0;padding:0;accent-color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqAnimationPanel .pqvAnimationOptions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5px;min-width:0}
+#controlPanel .pqAnimationPanel .pqvAnimationOptions>label{display:flex;align-items:center;gap:5px;min-width:0;line-height:1.25}
+#controlPanel .pqAnimationPanel #animFps{box-sizing:border-box;width:4em;max-width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px}
+#controlPanel .pqAnimationPanel .pqvAnimationOptions>label:has(>input[type=number]){justify-content:flex-start}
+#controlPanel .pqAnimationPanel #animLoop{accent-color:var(--pqv-ui-accent,#7226dc);margin:0}
+#controlPanel .pqAnimationPanel .pqvAnimationHint{font-size:calc(var(--uiFontSize,14px)*.9);line-height:1.35;margin:3px 0;color:var(--pqv-ui-muted,#4d465b)}
+#controlPanel .pqAnimationPanel [hidden]{display:none!important}
+#controlPanel:not(.pqNavActive) .pqAnimationPanel .pqAnimationPanelTabs{display:flex!important}
+@media(pointer:coarse){
+ #controlPanel .pqAnimationPanel :is(.pqAnimationPanelTabs>button,.pqvAnimationTransport>button,#animFrame,#animFps,#animExport,.pqvAnimationOptions>label){min-height:44px}
+}
+
+@container(max-width:12em){#controlPanel .pqAnimationPanel .pqvAnimationOptions{grid-template-columns:minmax(0,1fr)}}
+
+#controlPanel .pqAnimationPanel :is(button,input):disabled{opacity:.5;cursor:not-allowed}

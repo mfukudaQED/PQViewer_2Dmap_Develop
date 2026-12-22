@@ -1,0 +1,124 @@
+/* SPDX-License-Identifier: MPL-2.0; shared rules from 3DXR 7644a0f plugin-navigator.css. */
+#controlPanel.panel{--ink:#19172c;--line:#d6d7e9;--purple:#7226dc;background:#fcfcff!important;color:var(--ink)!important;border:1px solid #ccd0e5!important;border-radius:17px!important;box-shadow:0 8px 32px #25225422!important;scrollbar-width:thin;scrollbar-color:#bab8d1 transparent}
+  #controlPanel.panel,#controlPanel.panel :is(button,label,input,select,summary,span,h4,b,div){font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif!important;letter-spacing:normal}
+  #main.overlayPanels #controlPanel.panel[open].pqModern{min-width:0!important}
+  #main #controlPanel.panel.pqModern[open]>summary{padding-inline:6px!important;gap:5px!important}
+  #controlPanel.panel.pqModern.pqNavShortTitle>summary>b>.pqNavTitleSuffix{display:none}
+  #controlPanel.panel.pqModern[open]>summary>b{
+    display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:var(--uiFontSize,14px)!important;letter-spacing:normal!important
+  }
+  #controlPanel.panel.pqModern>summary>b svg{display:none}
+  #controlPanel.panel.pqModern[open]>summary>#pqvSettingsDetail{flex:0 0 auto;max-width:calc(100% - 29px)}
+  #controlPanel.panel.pqModern[open]>summary #pqvSettingsDetail button{padding-inline:.43em}
+  #controlPanel.panel.pqModern.pqNavShortTitle[open]>summary #pqvSettingsDetail button{font-size:calc(var(--uiFontSize,14px) * .71428571);padding-inline:.32em}
+  #controlPanel.panel.pqModern[open]>summary>#pqvControlSearchToggle{order:2;flex:0 0 auto}
+  #controlPanel.pqModern #pqvControlTop{padding-block:0}
+
+  #controlPanel.pqModern #pqvControlTop:has(#controlSearchBox:not([hidden])){padding-block:0}
+  #controlPanel.pqModern #controlSearchBox:not([hidden]){
+    --jump-accent:var(--pqv-theme-accent,var(--purple,#7226dc));
+    z-index:100;position:absolute;inset:3px 5px auto 53px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;
+    margin:0;padding:7px;background:var(--pqv-theme-panel,#fcfcff);border-radius:10px;
+    border:1px solid var(--line,#d4d0e8);box-shadow:0 7px 22px #2e21482b;
+  }
+  #controlPanel.pqModern #controlSearchBox .controlSearchLabel{border:1px solid var(--line);border-radius:6px;min-height:30px}
+  #controlPanel.pqModern #controlSearchBox .controlSearchLabel:focus-within{border-color:var(--jump-accent)}
+  #controlPanel.pqModern #controlSearchInput:focus-visible{outline:none;box-shadow:none}
+  #controlPanel.pqModern #controlSearchInput::-webkit-search-cancel-button{display:none}
+  #controlPanel.pqModern #controlSearchClear{font-size:0!important;padding:0 8px;min-width:28px}
+  #controlPanel.pqModern #controlSearchClear::after{content:"×";font-size:16px}
+  #controlPanel.pqModern #pqvSearchResults:not([hidden]){grid-column:1/-1;max-height:min(42dvh,265px);overflow:auto;overscroll-behavior:contain}
+  #controlPanel.pqModern #pqvSearchResults [role=option]{
+    display:grid;align-content:center;gap:3px;padding:5px 19px 5px 9px;min-height:40px;box-sizing:border-box;
+    cursor:pointer;position:relative;border-radius:6px;overflow-wrap:anywhere;line-height:1.2;
+  }
+  #controlPanel.pqModern #pqvSearchResults [role=option]::after{content:"›";position:absolute;right:7px;top:calc(50% - .55em)}
+  #controlPanel.pqModern #pqvSearchResults [role=option]:is([aria-selected=true],:hover):not([aria-disabled=true]){
+    background:color-mix(in srgb,var(--jump-accent) 13%,transparent);
+  }
+  #controlPanel.pqModern #pqvSearchResults [role=option][aria-selected=true]{box-shadow:inset 2px 0 var(--jump-accent)}
+  #controlPanel.pqModern #pqvSearchResults [role=option][aria-disabled=true]{opacity:.64;cursor:default}
+  #controlPanel.pqModern #pqvSearchResults [role=option][aria-disabled=true]::after{content:none}
+  #controlPanel.pqModern #pqvSearchResults strong{font-size:.94em}
+  #controlPanel.pqModern #pqvSearchResults span{font-size:.8em;color:var(--ink);opacity:.8}
+  #controlPanel.pqModern #controlSearchStatus{order:2;grid-column:1/-1;border-top:1px solid var(--line);padding:5px 5px 1px;line-height:1.3}
+  #controlPanel.pqModern .pqvSearchTarget{outline:1px solid var(--purple,#7226dc);outline-offset:2px;border-radius:5px}
+  html[data-pqv-density=touch] #controlPanel.pqModern #controlSearchBox .controlSearchLabel,
+  html[data-pqv-density=touch] #controlPanel.pqModern #controlSearchClear,
+  html[data-pqv-density=touch] #controlPanel.pqModern #pqvSearchResults [role=option]{min-height:44px}
+
+  #controlPanel.pqModern.pqNavPresent>.grp{margin-left:52px!important;width:auto!important;min-width:0;overflow-x:auto}
+  #controlPanel.pqModern.pqNavLayersOpen>:is(.grp,.pqIsoActions){display:none!important}
+  #controlPanel.pqModern.pqNavLayersOpen .pqNavRail{top:0}
+  #controlPanel .pqNavHost .pqNavLayers{margin-left:52px;min-width:0}
+  html[data-pqv-density=touch] #controlPanel .pqNavRail:not([data-show-names]){width:48px;padding-inline:2px}
+  html[data-pqv-density=touch] #controlPanel .pqNavHost .pqNavRail button{min-height:44px}
+
+  #main #controlPanel.panel[open]>summary{display:flex!important;align-items:center;gap:6px;background:#fcfcff!important;flex-wrap:nowrap!important}
+   #controlPanel[open]>summary b{flex:1;min-width:0;white-space:normal}
+  #controlPanel[open] #collapseAll{font-size:0!important;width:30px;height:28px;padding:0}
+  #controlPanel #pqviewerFeaturesPanel .pqTabs[hidden]{display:none!important}
+  #controlPanel #pqviewerFeaturesPanel .pqTabs button{white-space:nowrap!important;flex:auto!important;min-width:max-content;padding:4px 7px!important;border:0!important}
+  #controlPanel #pqvIsoCbBox{display:grid;grid-template-columns:1fr;gap:5px}
+  #controlPanel #pqvIsoCbBox[hidden],#controlPanel #pqvIsoCbBox.pqvPluginUiFiltered{display:none!important}
+  #controlPanel #pqvIsoCbBox label{display:flex;align-items:center;justify-content:space-between;gap:6px;text-transform:capitalize}
+  #controlPanel #pqvIsoCbBox label :is(input:not([type=checkbox]),select){width:62%!important;max-width:none!important;box-sizing:border-box}
+  #controlPanel #controlSearchBox:not([hidden]){background:#f6f6ff;border:1px solid var(--line);border-radius:9px;padding:3px}
+   #controlPanel .controlSearchLabel{font-size:0!important;display:flex;align-items:center;gap:7px;padding:0 6px;flex:1;min-width:0}
+   #controlPanel .controlSearchLabel>svg{width:17px;height:17px;flex:none;color:#766e87}
+   #controlPanel #controlSearchInput{width:100%;min-width:0;background:transparent;border:0;box-shadow:none;padding-inline:0;font-size:calc(var(--uiFontSize,14px) * 0.92857143)}
+
+  #controlPanel.panel>summary,#controlPanel #pqvControlTop{background:#fcfcff!important;color:var(--ink);border:0;padding-block:6px}
+  #controlPanel>summary b{display:inline-flex;align-items:center;gap:8px;line-height:1.25;font-size:calc(var(--uiFontSize,14px) * 1.3571429)!important;font-weight:750;letter-spacing:-.55px!important}
+  #controlPanel>summary b svg{display:block;flex:none;width:27px;height:27px;margin:0;color:var(--purple)}
+  #controlPanel #pqvSettingsDetail{padding:0;border:0;background:none}
+  #controlPanel :is(.pqvPluginUiRow,.pqTabs){display:flex;gap:0;background:#f4f4fc;border:1px solid var(--line);border-radius:9px;padding:0;overflow:auto;scrollbar-width:thin}
+  #controlPanel :is(.pqvPluginUiRow,.pqTabs) button{flex:1;justify-content:center;background:none;border:0;border-radius:8px;min-height:31px;color:var(--ink);font-size:calc(var(--uiFontSize,14px) * 0.92857143);box-shadow:none}
+  #controlPanel :is(.pqvPluginUiRow,.pqTabs) button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+  #controlPanel .pqNavHost button{display:flex;align-items:center;gap:8px;border:0;border-radius:8px;background:transparent;color:var(--ink);min-height:32px;padding:5px 8px;font-size:calc(var(--uiFontSize,14px) * 0.92857143);box-shadow:none;font-weight:500}
+  #controlPanel .pqNavHost svg{flex:none}
+  #controlPanel .pqNavHost button:hover{background:#ece5ff}
+  #controlPanel .pqNavHost button[aria-pressed=true]{background:#e7d7ff;color:#5012ad}
+  #controlPanel.panel.pqNavActive>.grp.pqNavExcluded{display:none!important}
+  #controlPanel.panel.pqNavActive .pqvBuilderModes:not([hidden]){
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:6px;
+  }
+  #controlPanel.panel.pqNavActive .pqvBuilderModes>button{
+    min-width:0;white-space:nowrap;padding-inline:3px;border:0!important;box-shadow:none;
+  }
+  #controlPanel.panel.pqNavActive .pqvBuilderModes[hidden],
+  #controlPanel.panel.pqNavActive .pqvBuilderModes>button[hidden]{display:none!important}
+  html[data-pqv-density=touch] #controlPanel.panel.pqNavActive .pqvBuilderModes>button{min-height:44px}
+  .pqNavHost [hidden],.pqNavExcluded,#controlPanel.pqNavActive .pqSectionAway,#controlPanel:not(.pqNavActive) .pqDetailStrip,#controlPanel .pqDetailStrip[hidden]{display:none!important}
+  .pqNavRail{position:absolute;top:100%;left:0;width:46px;background:linear-gradient(#f6f2ff,#efe6ff);border-radius:10px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:4px;box-sizing:border-box}
+  #controlPanel .pqNavRail button{width:100%;text-align:left;min-height:40px;padding:5px 7px}
+  :is(#main #controlPanel.panel,#controlPanel.panel) .pqNavRail[data-show-names]{
+    width:min(190px,100%);z-index:1;box-shadow:0 6px 18px #25225425;
+    background:var(--pqv-ui-soft,#f3edff)!important;
+    background:color-mix(in srgb,var(--pqv-ui-soft,#f3edff) 89%,transparent)!important;
+    backdrop-filter:blur(7px);
+  }
+  @media(prefers-reduced-motion:no-preference){
+    #controlPanel .pqNavRail[data-show-names]{animation:pqNavReveal 180ms ease-out both}
+    @keyframes pqNavReveal{
+      from{clip-path:inset(0 calc(100% - 48px) 0 0)}
+      to{clip-path:inset(0 0 0 0)}
+    }
+    #controlPanel .pqNavRail[data-show-names] button>span{animation:pqNavNames 180ms ease-out both}
+    @keyframes pqNavNames{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}
+  }
+  #controlPanel .pqNavRail button>span{display:none}
+  #controlPanel .pqNavRail[data-show-names] button>span{display:block;min-width:0;overflow-wrap:anywhere}
+  #controlPanel .pqNavRail>.pqNavLabelsToggle{position:sticky;top:0;z-index:1}
+  #controlPanel .pqNavRail>.pqNavLabelsToggle[aria-pressed=false]:not(:hover){
+    background:var(--pqv-ui-soft,#f2ecff)!important
+  }
+  .pqNavActive>.grp{margin-left:52px!important;width:auto!important;min-width:0;overflow-x:auto}
+  .pqNavLayers{max-height:145px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:3px;scrollbar-width:thin}
+  #controlPanel .pqNavLayers button{width:100%}
+  #controlPanel .pqNavLayers button[aria-pressed=true]{background:#f4efff;color:var(--ink)}
+  .pqNavLayers svg:last-child{margin-left:auto;color:var(--purple)}
+  .pqNavLayers [aria-pressed=false] svg:last-child{opacity:.5;background:linear-gradient(45deg,transparent 46%,currentColor 48% 52%,transparent 54%)}
+  

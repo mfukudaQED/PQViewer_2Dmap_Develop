@@ -1,0 +1,48 @@
+/* SPDX-License-Identifier: MPL-2.0 — common Colorbars inspector. */
+#controlPanel .pqShellContent .grp.pqColorbarsPanel{padding:6px;container-type:inline-size}
+#controlPanel .pqColorbarsPanel>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqColorbarsPanel>h4 .grpToggle,#controlPanel .pqColorbarsPanel .subTitle .subToggle{display:none!important}
+#controlPanel .pqColorbarsPanel>h4>.helpBtn{display:inline-grid;place-items:center;padding:0;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqColorbarsPanel>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqColorbarsPanel .pqColorbarsTabs{display:flex;gap:2px;padding:2px;flex-wrap:nowrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px}
+#controlPanel .pqColorbarsPanel .pqColorbarsTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqColorbarsPanel .pqColorbarsTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqColorbarsPanel>.grid[data-pqv-colorbars-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSection{display:flex;flex-direction:column;gap:6px;padding:10px 1px;min-width:0;box-sizing:border-box}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSection:first-of-type{padding-top:3px}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSection:not([hidden]):has(~ .pqvColorbarsSection:not([hidden])){border-bottom:1px solid var(--line,#d6d7e9)}
+#controlPanel .pqColorbarsPanel .pqvColorbarsCaption{font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;margin:0;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqColorbarsPanel .pqvColorbarsBlock{display:flex;flex-direction:column;gap:6px;min-width:0}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSubcaption{font-size:calc(var(--uiFontSize,14px)*.90);font-weight:650;line-height:1.35;margin:0;color:var(--pqv-ui-muted,#4d465b)}
+#controlPanel .pqColorbarsPanel :is(.pqvColorbarsSection,.pqvColorbarsBlock)>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8.6em);align-items:center;gap:5px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqColorbarsPanel :is(.pqvColorbarsSection,.pqvColorbarsBlock)>label:has(>input[type=checkbox]){display:flex;align-items:center;gap:5px;min-height:2.05em}
+#controlPanel .pqColorbarsPanel label>input[type=checkbox]{width:auto;min-height:0;accent-color:var(--pqv-ui-accent,#7226dc);margin:0}
+#controlPanel .pqColorbarsPanel :is(label>input:not([type=checkbox]),label>select){box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px;font-size:inherit}
+#controlPanel .pqColorbarsPanel label.detailHidden{display:none!important}
+@container(max-width:235px){
+ #controlPanel .pqColorbarsPanel .pqColorbarsTabs>button{font-size:calc(var(--uiFontSize,14px)*.80);padding-inline:2px}
+ #controlPanel .pqColorbarsPanel :is(.pqvColorbarsSection,.pqvColorbarsBlock)>label{grid-template-columns:minmax(0,1fr) minmax(0,7em)}
+}
+#controlPanel:not(.pqNavActive) .pqColorbarsPanel .pqColorbarsTabs{display:flex!important}
+#controlPanel .pqColorbarsPanel .pqvColorbarsBlock>label:has(>input[type=text]){grid-template-columns:3.5em minmax(0,1fr)}
+#controlPanel .pqColorbarsPanel .pqvColorbarsBlock>label:has(>select){grid-template-columns:minmax(0,1fr) min(8.6em,60%)}
+#controlPanel .pqColorbarsPanel .pqvColorbarsBlock>label:has(>select[data-setting$="Font"]){grid-template-columns:4.2em minmax(0,1fr)}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow{display:grid;grid-template-columns:5em minmax(0,1fr) 4.3em;align-items:center;gap:6px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderLabel{display:contents!important}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderCaption{grid-column:1;grid-row:1}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow .pqvColorbarsNumber{grid-column:3;grid-row:1;box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px;background:#fafaff;font-size:inherit}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow .pqvColorbarsRange{grid-column:2;grid-row:1;appearance:none;width:100%;min-width:0;padding:0;margin:0;height:2.05em;min-height:2.05em;border:0;background:transparent;cursor:pointer}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow .pqvColorbarsRange::-webkit-slider-runnable-track{height:.31em;border-radius:99px;background:linear-gradient(to right,var(--pqv-ui-accent,#7226dc) 0 var(--pqvColorbarsFill,0%),#d8d7e5 var(--pqvColorbarsFill,0%) 100%)}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow .pqvColorbarsRange::-webkit-slider-thumb{appearance:none;width:1.08em;height:1.08em;margin-top:-.385em;border:0;border-radius:50%;background:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow .pqvColorbarsRange::-moz-range-track{height:.31em;border-radius:99px;background:#d8d7e5}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow .pqvColorbarsRange::-moz-range-progress{height:.31em;background:var(--pqv-ui-accent,#7226dc);border-radius:99px}
+#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow .pqvColorbarsRange::-moz-range-thumb{width:1.08em;height:1.08em;border:0;border-radius:50%;background:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqColorbarsPanel [hidden]{display:none!important}
+@media(pointer:coarse){
+ #controlPanel .pqColorbarsPanel .pqColorbarsTabs>button,#controlPanel .pqColorbarsPanel label>input:not([type=checkbox]),#controlPanel .pqColorbarsPanel label>select,#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow .pqvColorbarsNumber,#controlPanel .pqColorbarsPanel .pqvColorbarsSliderRow .pqvColorbarsRange{min-height:44px}
+}
+
+/* Two visible colorbars need a readable auto figure; keep the normal single-column mobile layout otherwise. */
+@media(max-width:760px){#main #plotGrid.pqAutoSize.pqDualColorbars{grid-template-columns:minmax(var(--pqColorbarColumnMin,360px),1fr)!important}}
+
+@container(max-width:235px){#controlPanel .pqColorbarsPanel .pqvColorbarsBlock>label:has(>select[data-setting$="Font"]){grid-template-columns:3.4em minmax(0,1fr)}}

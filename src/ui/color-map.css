@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: MPL-2.0 — shared Color Map inspector. */
+#controlPanel .pqShellContent .grp.pqColorMap{padding:6px;container-type:inline-size}
+#controlPanel .pqShellContent .pqColorMap>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqColorMap>h4 .grpToggle,#controlPanel .pqColorMap .subTitle .subToggle{display:none!important}
+#controlPanel .pqColorMap>h4>.helpBtn{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqColorMap .pqMapTabs{display:flex;gap:2px;padding:2px;flex-wrap:nowrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px;overflow:auto;scrollbar-width:thin}
+#controlPanel .pqColorMap .pqMapTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqColorMap .pqMapTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqColorMap>.grid[data-pqv-map-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqColorMap .pqvMapSection{display:flex;flex-direction:column;gap:6px;padding-inline:1px;min-width:0;box-sizing:border-box}
+#controlPanel .pqColorMap .pqvMapSection[hidden],#controlPanel .pqColorMap [hidden]{display:none!important}
+#controlPanel .pqColorMap .pqvMapCaption:not(.pqFramedMajorTitle){font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;margin:0;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqColorMap button:disabled{opacity:.5;cursor:not-allowed}
+#controlPanel:not(.pqNavActive) .pqColorMap .pqMapTabs{display:flex!important}
+#controlPanel .pqColorMap>h4>.helpBtn{display:inline-grid;place-items:center;padding:0}
+#controlPanel .pqColorMap>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqColorMap .pqvMapSection[hidden],#controlPanel .pqColorMap [hidden]{display:none!important}
+#controlPanel .pqColorMap .pqvMapNote{font-size:calc(var(--uiFontSize,14px)*.90);line-height:1.38;color:var(--pqv-ui-muted,#4d465b);margin:0}
+#controlPanel .pqColorMap .pqvMapSection[hidden],#controlPanel .pqColorMap [hidden]{display:none!important}
+#controlPanel .pqColorMap .pqvMapSection>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11em);align-items:center;gap:5px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqColorMap .pqvMapSection>label>:is(input,select),#controlPanel .pqColorMap .pqvMapOptions input[type=number]{box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px}
+#controlPanel .pqColorMap .pqvMapSection>label:has(>input[type=checkbox]),#controlPanel .pqColorMap .pqvMapOptions>label:has(>input[type=checkbox]){display:flex;align-items:center;gap:5px;min-height:2.05em}
+#controlPanel .pqColorMap label>input[type=checkbox]{width:auto;min-height:0;accent-color:var(--pqv-ui-accent,#7226dc);margin:0}
+#controlPanel .pqColorMap .pqvMapOptions{display:grid;grid-template-columns:1fr minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+#controlPanel .pqColorMap .pqvMapOptions>label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;align-items:center;font-size:calc(var(--uiFontSize,14px)*.928571);min-width:0}
+#controlPanel .pqColorMap .pqvMapOptions input[type=number]{text-align:center}
+#controlPanel .pqColorMap .stylePicker{display:block;min-width:0;width:100%}
+#controlPanel .pqColorMap .stylePickerBtn{width:100%;min-height:2.05em;height:auto;display:flex;align-items:center;gap:7px;border:1px solid #c9cce2;background:#fafaff;border-radius:6px;padding:5px 7px;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqColorMap #paletteSample{display:block;height:1em;flex:1 1 auto;min-width:0;border:1px solid #babacb;border-radius:4px;box-sizing:border-box}
+#controlPanel .pqColorMap .paletteMenu{position:static;width:100%;max-height:240px;margin-top:4px;padding:4px;border:1px solid #c9cce2;background:#fafaff;box-shadow:none;border-radius:7px}
+#controlPanel .pqColorMap .paletteMenu button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left;gap:5px;margin:1px 0;padding:4px 5px;min-height:2.05em;height:auto;white-space:normal;overflow-wrap:anywhere;font-size:calc(var(--uiFontSize,14px)*.9);border:0;box-shadow:none;color:var(--pqv-ui-ink,#19172c);background:transparent}
+#controlPanel .pqColorMap .paletteMenu button.active{background:var(--pqv-ui-soft,#f3ebff);color:var(--pqv-ui-strong,#5b2f98);font-weight:650}
+#controlPanel .pqColorMap .paletteMenu .swatch{height:1em;width:100%;min-width:0;box-sizing:border-box;border:1px solid #babacb;border-radius:4px}
+#controlPanel .pqColorMap .pqvMapSection[hidden],#controlPanel .pqColorMap [hidden]{display:none!important}
+@container(max-width:235px){#controlPanel .pqColorMap .pqvMapSection>label{grid-template-columns:minmax(0,1fr) minmax(0,9em)}}
+@media(pointer:coarse){#controlPanel .pqColorMap .pqMapTabs>button,#controlPanel .pqColorMap .stylePickerBtn,#controlPanel .pqColorMap .paletteMenu button,#controlPanel .pqColorMap .pqvMapSection>label>:is(input:not([type=checkbox]),select),#controlPanel .pqColorMap .pqvMapOptions input[type=number]{min-height:44px}}
+#controlPanel .pqColorMap .pqvMapSection>label:has(>#mapSource,>#palette){grid-template-columns:minmax(0,1fr)}
+#controlPanel .pqColorMap .paletteMenu button{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}

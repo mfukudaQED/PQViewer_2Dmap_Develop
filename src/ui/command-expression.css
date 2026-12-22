@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: MPL-2.0 — C1 Command / Expression inspector. */
+#controlPanel .pqShellContent .grp.pqCommandPanel{padding:6px;container-type:inline-size}
+#controlPanel .pqCommandPanel>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqCommandPanel>h4 .grpToggle{display:none!important}
+#controlPanel .pqCommandPanel>h4>.helpBtn{display:inline-grid;place-items:center;padding:0;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqCommandPanel>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqCommandPanel .pqCommandPanelTabs{display:flex;gap:2px;padding:2px;flex-wrap:wrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px}
+#controlPanel .pqCommandPanel .pqCommandPanelTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqCommandPanel .pqCommandPanelTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqCommandPanel>.grid[data-pqv-command-panel-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqCommandPanel .pqvCommandPanelSection{display:grid;gap:5px;min-width:0}
+#controlPanel .pqCommandPanel label{display:grid;grid-template-columns:minmax(0,5em) minmax(0,1fr);align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
+#controlPanel .pqCommandPanel label.pqvCommandEditor{grid-template-columns:minmax(0,1fr)}
+#controlPanel .pqCommandPanel label>:is(input,textarea){box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px;font-size:inherit}
+#controlPanel .pqCommandPanel .pqvCommandEditor>:is(textarea,input){font-family:ui-monospace,monospace}
+#controlPanel .pqCommandPanel textarea{resize:vertical;max-width:100%;min-height:5em}
+#controlPanel .pqCommandPanel .pqvCommandPair{display:grid;grid-template-columns:minmax(0,3.4em) repeat(2,minmax(0,1fr));gap:5px;align-items:center;min-width:0}
+#controlPanel .pqCommandPanel .pqvCommandPair>label{grid-template-columns:auto minmax(0,1fr);gap:3px}
+#controlPanel .pqCommandPanel .pqvCommandPairTitle{font-size:calc(var(--uiFontSize,14px)*.92857);overflow-wrap:anywhere}
+#controlPanel .pqCommandPanel .pqvCommandPanelSection>button{justify-self:stretch;max-width:100%;min-height:2.05em;margin:2px 0 0;border-radius:7px;font-weight:650;line-height:1.25;padding:4px 7px;font-size:calc(var(--uiFontSize,14px)*.928571);background:var(--pqv-ui-soft,#f3ebff)!important;color:var(--pqv-ui-strong,#5b2f98)!important;border-color:var(--pqv-ui-line,#dacaed)!important}
+#controlPanel .pqCommandPanel .pqvCommandHint{font-size:calc(var(--uiFontSize,14px)*.9);line-height:1.35;margin:3px 0;color:var(--pqv-ui-muted,#4d465b)}
+#controlPanel .pqCommandPanel [hidden]{display:none!important}
+#controlPanel:not(.pqNavActive) .pqCommandPanel .pqCommandPanelTabs{display:flex!important}
+@container(max-width:14em){#controlPanel .pqCommandPanel .pqvCommandPair{grid-template-columns:repeat(2,minmax(0,1fr))}#controlPanel .pqCommandPanel .pqvCommandPairTitle{grid-column:1/-1}}
+@media(pointer:coarse){
+ #controlPanel .pqCommandPanel :is(.pqCommandPanelTabs>button,.pqvCommandPanelSection>button,label>input){min-height:44px}
+}

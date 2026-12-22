@@ -1,0 +1,167 @@
+/* SPDX-License-Identifier: MPL-2.0 — Dark Control Panel chrome; scientific colors are untouched. */
+body[data-theme=dark] {
+  --pqv-ui-strong:#e0cbff;
+  --pqv-dark-field:#25232e;
+  --pqv-dark-rail:#322b43;
+  --pqv-dark-control:#3b3548;
+  --pqv-dark-edge:#80758e;
+  --pqv-dark-option:#443759;
+  --pqv-dark-danger-bg:#54242b;
+  --pqv-dark-danger-ink:#ffe4e6;
+}
+body[data-theme=dark] #controlPanel.panel {
+  color-scheme:dark;
+  --ink:var(--pqv-ui-ink);
+  --line:var(--pqv-ui-line);
+  --purple:var(--pqv-ui-accent);
+  background:var(--pqv-theme-panel)!important;
+  color:var(--pqv-ui-ink)!important;
+  border-color:var(--pqv-ui-line)!important;
+  scrollbar-color:var(--pqv-dark-edge) transparent;
+}
+body[data-theme=dark] #main #controlPanel.panel>summary,
+body[data-theme=dark] #controlPanel #pqvControlTop {
+  background:var(--pqv-theme-panel)!important;
+  color:var(--pqv-ui-ink);
+}
+body[data-theme=dark] #controlPanel .pqShellContent .grp {
+  background:var(--pqv-ui-surface)!important;
+  border-color:var(--pqv-ui-line);
+}
+body[data-theme=dark] #controlPanel .pqShellContent .subgrp {
+  background:transparent;
+  border-color:var(--pqv-ui-line);
+}
+body[data-theme=dark] #controlPanel .pqShellContent .grp h4 .helpBtn,
+body[data-theme=dark] #controlPanel .pqShellContent .grp .grpToggle {
+  background:var(--pqv-ui-soft);
+  color:var(--pqv-ui-strong);
+}
+body[data-theme=dark] #controlPanel .pqFramedInspector {
+  --pqv-frame-line:#655d73;
+  --pqv-major-line:#80758e;
+}
+body[data-theme=dark] #controlPanel .pqFramedVisibility {
+  background:var(--pqv-dark-rail);
+}
+body[data-theme=dark] #controlPanel .pqFramedToggle {
+  background:#655d73;
+  box-shadow:inset 0 0 0 1px var(--pqv-dark-edge);
+}
+body[data-theme=dark] #controlPanel .pqFramedVisibilityRow input:checked+.pqFramedToggle {
+  box-shadow:none;
+}
+body[data-theme=dark] #controlPanel .pqNavRail {
+  background:var(--pqv-dark-rail);
+}
+body[data-theme=dark] #controlPanel .pqNavHost button:not([aria-pressed=true]):hover {
+  background:var(--pqv-ui-soft);
+}
+body[data-theme=dark] #controlPanel :is(.pqNavHost,.pqNavLayers) button[aria-pressed=true] {
+  background:var(--pqv-dark-option);
+  color:var(--pqv-ui-strong);
+}
+body[data-theme=dark] #controlPanel .pqFramedInspector .pqTabs,
+body[data-theme=dark] #controlPanel #pqvSettingsDetail,
+body[data-theme=dark] #controlPanel .pqvPluginUiRow {
+  background:var(--pqv-dark-field);
+  border-color:var(--pqv-ui-line);
+}
+body[data-theme=dark] #controlPanel :is(.pqTabs,#pqvSettingsDetail) button:not([aria-pressed=true]):hover {
+  background:var(--pqv-ui-soft);
+}
+body[data-theme=dark] #controlPanel .pqFramedInspector .pqvAppearanceRange {--pqv-dark-slider-fill:var(--pqvAppearanceFill,0%)}
+body[data-theme=dark] #controlPanel .pqFramedInspector .pqvColorbarsRange {--pqv-dark-slider-fill:var(--pqvColorbarsFill,0%)}
+body[data-theme=dark] #controlPanel .pqFramedInspector .pqvGridRange {--pqv-dark-slider-fill:var(--pqvGridFill,0%)}
+body[data-theme=dark] #controlPanel .pqFramedInspector :is(.pqvAppearanceRange,.pqvColorbarsRange,.pqvGridRange)::-webkit-slider-runnable-track {
+  background:linear-gradient(to right,var(--pqv-ui-accent) var(--pqv-dark-slider-fill),var(--pqv-dark-edge) var(--pqv-dark-slider-fill));
+}
+body[data-theme=dark] #controlPanel .pqFramedInspector :is(.pqvAppearanceRange,.pqvColorbarsRange,.pqvGridRange)::-moz-range-track {
+  background:var(--pqv-dark-edge);
+}
+body[data-theme=dark] #controlPanel .pqFramedInspector .pqvContourRange {
+  --pqvContourAccent:var(--pqv-ui-accent);
+  --pqvContourTrack:var(--pqv-dark-edge);
+}
+body[data-theme=dark] #controlPanel .pqFramedInspector .pqvGlyphRange {
+  --pqvGlyphAccent:var(--pqv-ui-accent);
+  --pqvGlyphTrack:var(--pqv-dark-edge);
+}
+/* Preserve the existing white-on-purple selected tabs and scientific previews. */
+body[data-theme=dark] #controlPanel .pqFramedInspector :is(input:not([type=checkbox]):not([type=range]):not([type=file]), select,textarea) {
+  background-color:var(--pqv-dark-field)!important;
+  color:var(--pqv-ui-ink);
+  border-color:var(--pqv-dark-edge)!important;
+}
+body[data-theme=dark] #controlPanel .pqFramedInspector :is(input,textarea)::placeholder,
+body[data-theme=dark] #controlPanel #controlSearchInput::placeholder {
+  color:var(--pqv-ui-muted);
+  opacity:1;
+}
+body[data-theme=dark] #controlPanel .pqFramedInspector :is(.stylePickerBtn,.paletteMenu,.contourLineMenu,.pqGridLineMenu,.pqvFileDemoList) {
+  background:var(--pqv-dark-field);
+  color:var(--pqv-ui-ink);
+  border-color:var(--pqv-dark-edge);
+}
+body[data-theme=dark] #controlPanel .pqFramedInspector :is(.paletteMenu,.contourLineMenu,.pqGridLineMenu) button:is(.active,:hover),
+body[data-theme=dark] #controlPanel .pqFileData :is(.pqvFileDemoRow,.pqvFileQuiet,#removeDataset):hover {
+  background:var(--pqv-dark-option);
+  color:var(--pqv-ui-strong);
+}
+body[data-theme=dark] #controlPanel .pqFileData .pqvFileDemoRow {
+  color:var(--pqv-ui-ink);
+}
+body[data-theme=dark] #controlPanel .pqShellContent :is(.status,.sumList) {
+  background:var(--pqv-dark-field);
+  color:var(--pqv-ui-ink);
+  border-color:var(--pqv-ui-line);
+}
+body[data-theme=dark] #controlPanel.pqModern :is(#controlSearchToggle,#controlSearchClear) {
+  background:var(--pqv-dark-control);
+  color:var(--pqv-ui-ink);
+  border-color:var(--pqv-dark-edge);
+}
+body[data-theme=dark] #controlPanel.pqModern #controlSearchBox:not([hidden]) {
+  background:var(--pqv-dark-field);
+  color:var(--pqv-ui-ink);
+  --jump-accent:var(--pqv-ui-accent);
+}
+body[data-theme=dark] #controlPanel .controlSearchLabel>svg,
+body[data-theme=dark] #controlPanel #controlSearchStatus {
+  color:var(--pqv-ui-muted);
+}
+body[data-theme=dark] #controlPanel.pqModern #pqvSearchResults span {
+  color:var(--pqv-ui-muted);
+  opacity:1;
+}
+body[data-theme=dark] #controlPanel.pqModern .pqvSearchTarget {
+  outline-color:var(--pqv-ui-accent);
+}
+body[data-theme=dark] #controlPanel :is(button,input,select,textarea):focus-visible,
+body[data-theme=dark] .pqFileHelp button:focus-visible {
+  outline-color:var(--pqv-ui-accent);
+}
+body[data-theme=dark] :is(.pqLauncher,.pqLauncherInline) {
+  color-scheme:dark;
+  --launch-ink:var(--pqv-ui-ink);
+  --launch-soft:var(--pqv-dark-rail);
+  --launch-edge:var(--pqv-dark-edge);
+  --launch-accent:var(--pqv-ui-accent);
+  --launch-panel:var(--pqv-theme-panel);
+}
+body[data-theme=dark] .pqLauncherFace {background:#303954;border-color:#687da6;color:#d0dfff}
+body[data-theme=dark] .pqLauncherFace[data-l-tone=green] {background:#26413d;border-color:#628e84;color:#bcece1}
+body[data-theme=dark] .pqLauncherFace[data-l-tone=violet] {background:#3d3153;border-color:#8b77a5;color:#e3d1fa}
+body[data-theme=dark] .pqLauncher :is(.pqLauncherCategory,[data-l-hint]) {color:var(--pqv-ui-muted)}
+body[data-theme=dark] .pqLauncher [data-l-action=done] {color:#20172c}
+body[data-theme=dark] .pqLauncher [data-l-action=done]:hover {background:#c8aafa}
+body[data-theme=dark] .pqFileHelp,
+body[data-theme=dark] .pqFileHelp .pqvFileHelpBody section,
+body[data-theme=dark] .pqFileHelp .pqvFileHelpHead button {border-color:var(--pqv-ui-line)}
+body[data-theme=dark] :is(.pqFileHelp,.pqLauncher)::backdrop {background:#100b1e99}
+body[data-theme=dark] .pqvWelcomeError,
+body[data-theme=dark] #status.pqStatusError {
+  background:var(--pqv-dark-danger-bg);
+  color:var(--pqv-dark-danger-ink);
+  border-color:#a2636d;
+}

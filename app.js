@@ -8,6 +8,10 @@ import {parseGrid,gridCSV,expressionGrid,transformScalarGrid,mapChannels,selectM
 import {hybridPDF} from "./src/plot/pdf.js";
 import {connectLiveSlice,liveToken} from "./src/plot/live-slice-link.js";
 
+import {mountShell} from "./src/ui/shell.js";
+import {mountWelcome} from "./src/ui/welcome.js";
+import {mountToolbar} from "./src/ui/toolbar.js";
+
 const $=id=>document.getElementById(id),main=$("main"),panel=$("controlPanel"),plotGrid=$("plotGrid"),status=$("status"),file=$("file");
 const refs=Object.fromEntries([...panel.querySelectorAll("[id]")].map(e=>[e.id,e]));
 const controls=[...panel.querySelectorAll("[data-setting]")],base=defaultPlotSettings();
@@ -115,7 +119,7 @@ function updateLogInfo(){
 }
 function writeControls(){refreshMapChoices();for(const e of controls){const v=settings[e.dataset.setting];if(e.type==="checkbox")e.checked=v;else e.value=v;}refs.glyphMagnitudeSource.disabled=settings.glyphColorMode!=="magnitude"||!data?.descriptor.glyphs?.some(g=>g.kind==="vector");
  refs.glyphLengthMode.disabled=!data?.descriptor.glyphs?.some(g=>g.kind==="vector");
- refreshPalette();refreshLinePicker();applyUIStyle();updateLogInfo();info();}
+ refreshPalette();refreshLinePicker();applyUIStyle();updateLogInfo();info();shell?.syncGlyphControls();shell?.syncColorbarControls();shell?.syncGridControls();shell?.syncAppearanceControls();}
 function checkedSettings(candidate){
  const next={...base};
  for(const [k,v] of Object.entries(candidate)){
@@ -182,8 +186,8 @@ function writePlacement(){if(active){refs.plotRow.value=active.row||0;refs.plotC
 function layoutGrid(){
  const {cols,rows,gapX,gapY,positions}=computeLayout(),width=Number(refs.figureWidth.value),height=Number(refs.figureHeight.value);
  if(!Number.isInteger(width)||width<0||width>4000||width>0&&width<320||!Number.isInteger(height)||height<350||height>4000)throw Error("Invalid figure size");
- plotGrid.classList.toggle("figureExplicit",width>0);plotGrid.style.setProperty("--figure-width",width+"px");
- plotGrid.style.gridTemplateColumns="repeat("+cols+", minmax(320px,1fr))";plotGrid.style.columnGap=gapX+"px";plotGrid.style.rowGap=gapY+"px";
+ plotGrid.classList.toggle("pqAutoSize",width===0&&height===640&&rows===1&&cols===1&&!refs.figureLock.checked);plotGrid.classList.toggle("figureExplicit",width>0);plotGrid.style.setProperty("--figure-width",width+"px");
+ plotGrid.style.gridTemplateColumns="repeat("+cols+", minmax(var(--pqColorbarColumnMin,320px),1fr))";plotGrid.style.columnGap=gapX+"px";plotGrid.style.rowGap=gapY+"px";
  plotGrid.style.gridTemplateRows="repeat("+rows+", minmax(350px,1fr))";plotGrid.style.height=Math.max(height,rows*350+gapY*(rows-1))+"px";
  for(const [p,q] of positions){p.node.style.gridColumn=String(q.col+1);p.node.style.gridRow=String(q.row+1);p.renderer?.schedule();}
  resizeHandle.hidden=!refs.figureResize.checked;if(resizeHandle.parentNode!==plotGrid)plotGrid.append(resizeHandle);
@@ -232,7 +236,13 @@ function sharedSpecs(){
   return [p,...makeSpec(p.data,q,p.sourceId,p,maps[i])];
  });
 }
-function renderAll(){saveActive();const pairs=sharedSpecs();for(const [p,q,d] of pairs){const w=p.node.clientWidth,h=p.node.clientHeight;if(w>=320&&h>=240)validatePlotLayout(d.descriptor,q,w,h);else if(q.presentation?.xScale==="log"||q.presentation?.yScale==="log")validatePlotLayout(d.descriptor,q,Math.max(640,w),Math.max(480,h));}for(const [p,q,d] of pairs)p.renderer.setSpec(q,d,++revision);return pairs;}
+function renderAll(){saveActive();const pairs=sharedSpecs(),prior=plotGrid.style.getPropertyValue("--pqColorbarColumnMin");
+ // Keep exact user-set typography and both bars at narrow auto widths; the existing
+ // scrollable figure area can reveal the reserved space. Explicit sizes stay exact.
+ const dual=Number(refs.figureWidth.value)===0&&pairs.some(([,q])=>q.presentation?.showMapBar&&q.colorScale?.resolvedMin!=null&&q.presentation?.showGlyphBar&&q.glyphs?.colorScale?.resolvedMin!=null);
+ plotGrid.classList.toggle("pqDualColorbars",dual);if(dual)plotGrid.style.setProperty("--pqColorbarColumnMin","360px");else plotGrid.style.removeProperty("--pqColorbarColumnMin");
+ try{for(const [p,q,d] of pairs){const w=p.node.clientWidth,h=p.node.clientHeight;if(w>=320&&h>=240)validatePlotLayout(d.descriptor,q,w,h);else if(q.presentation?.xScale==="log"||q.presentation?.yScale==="log")validatePlotLayout(d.descriptor,q,Math.max(640,w),Math.max(480,h));}}catch(e){if(prior)plotGrid.style.setProperty("--pqColorbarColumnMin",prior);else plotGrid.style.removeProperty("--pqColorbarColumnMin");plotGrid.classList.toggle("pqDualColorbars",!!prior);throw e;}
+ for(const [p,q,d] of pairs)p.renderer.setSpec(q,d,++revision);return pairs;}
 let globalSourceId=0;
 
 function commit(d,p,{newSource=false}={}){
@@ -290,7 +300,7 @@ async function openFiles(files){
   }catch(e){errors.push(f.name+": "+e.message);}
  }
  if(g!==loadGeneration||target!==active)return;
- try{if(added.length)activateDataset(added[0]);if(errors.length)say("Loaded "+added.length+" dataset(s); "+errors.join("; "));}catch(e){fail(e);}
+ try{if(added.length){activateDataset(added[0]);welcome?.imported();}if(errors.length){say("Loaded "+added.length+" dataset(s); "+errors.join("; "));if(!added.length)welcome?.update({error:errors.join("; ")});}}catch(e){fail(e);}
 }
 function newField(){
  if(linkedMode)throw Error("Open standalone 2Dmap to generate a field");
@@ -382,9 +392,10 @@ function showDemoMenu(open){demoMenu.hidden=!open;demoButton.setAttribute("aria-
 demoButton.onclick=()=>showDemoMenu(demoMenu.hidden);
 demoMenu.addEventListener("click",e=>{const b=e.target.closest("[data-demo]");if(b){showDemoMenu(false);demo(Number(b.dataset.demo));}});
 document.addEventListener("click",e=>{if(!e.target.closest(".demoPicker"))showDemoMenu(false);});
-const drop=$("drop");for(const type of ["dragover","dragenter"])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add("drag");});
-drop.addEventListener("dragleave",()=>drop.classList.remove("drag"));
-drop.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("drag");openFiles([...e.dataTransfer.files]);});
+const drop=$("drop");$("topChrome").append(drop);
+for(const type of ["dragover","dragenter"])document.addEventListener(type,e=>{if(!linkedMode&&Array.from(e.dataTransfer?.types||[]).includes("Files")){e.preventDefault();drop.classList.add("drag");}});
+document.addEventListener("dragleave",e=>{if(!e.relatedTarget)drop.classList.remove("drag");});
+document.addEventListener("drop",e=>{if(!linkedMode&&e.dataTransfer?.files?.length){e.preventDefault();drop.classList.remove("drag");openFiles([...e.dataTransfer.files]);}});
 refs.reloadData.onclick=()=>{try{stopPlayback();if(!raw)throw Error("Load a data file first");activateDataset(addDataset(parseGrid(raw.text,raw.name,opts()),raw.name+" (reparsed)",raw));}catch(e){fail(e);}};
 for(const e of controls){const apply=()=>change({[e.dataset.setting]:e.type==="checkbox"?e.checked:(e.type==="number"||e.type==="range")?Number(e.value):e.value});e.addEventListener("change",apply);if(e.type==="range"||e.type==="color")e.addEventListener("input",apply);}
 function fold(node,head,cls,toggleCls){const b=document.createElement("button");b.type="button";b.className=toggleCls;head.prepend(b);const set=closed=>{node.classList.toggle(cls,closed);b.textContent=closed?"+":"−";b.setAttribute("aria-expanded",String(!closed));};b.setAttribute("aria-label","Toggle "+head.textContent);set(false);head.addEventListener("click",e=>{if(e.target.closest(".helpBtn"))return;set(!node.classList.contains(cls));});return set;}
@@ -397,7 +408,7 @@ function updatePanel(){measurePanelHeader();main.classList.toggle("panelCollapse
 panel.addEventListener("toggle",updatePanel);
 const groups=[...panel.querySelectorAll(".grp")],subs=[...panel.querySelectorAll(".subgrp")];
 const expert=new Set("multiShareX multiShareY multiShareColor x0 y0 dx dy normalization manualLevels marginLeft marginRight marginTop marginBottom glyphRange glyphMin glyphMax pdfWidthMM".split(" "));
-const basic=new Set("xScale yScale logAxisInfo dataset animPlay animPrev animNext animFrame animStatus zoomMode dragMode crosshair plotList sourceInfo addPlot dupPlot delPlot activePlot title titleShow panelLabel panelLabelShow inputFormat showMap mapSource glyphLengthMode glyphColorMode glyphMagnitudeSource colormapId paletteSample reverse rangeMode min max contours count contourColor contourDash width showAxes xLabel yLabel xLabelShow yLabelShow xTickShow yTickShow aspect showMapBar mapLabel barSide barDX barDY glyphBarSide barWidth barFormat barDigits barLabelShow xTickDirection yTickDirection axisFont axisSize tickSize mathScale showGlyphs showAtoms zoomIn zoomOut fit cursor annotationTarget addAnnotation removeAnnotation annotation annotationShow annotationX annotationY annotationRotation annotationSize".split(" "));
+const basic=new Set("xScale yScale logAxisInfo dataset animPlay animPrev animNext animFrame animStatus zoomMode dragMode crosshair plotList sourceInfo addPlot dupPlot delPlot activePlot title titleShow panelLabel panelLabelShow inputFormat showMap mapSource glyphLengthMode glyphColorMode glyphMagnitudeSource colormapId paletteSample reverse rangeMode min max contours count contourColor contourDash width showAxes xGridShow xZeroShow yGridShow yZeroShow xLabel yLabel xLabelShow yLabelShow xTickShow yTickShow aspect showMapBar showGlyphBar glyphLabelShow mapLabel barSide barDX barDY glyphBarSide barWidth barFormat barDigits barLabelShow xTickDirection yTickDirection axisFont axisSize tickSize mathScale showGlyphs showAtoms zoomIn zoomOut fit cursor annotationTarget addAnnotation removeAnnotation annotation annotationShow annotationX annotationY annotationRotation annotationSize".split(" "));
 const detailItems=[];
 for(const g of groups)for(const item of g.querySelectorAll(".grid > *, .subgrp > *")){
  if(item.matches(".subgrp,.subTitle"))continue;
@@ -406,27 +417,20 @@ for(const g of groups)for(const item of g.querySelectorAll(".grid > *, .subgrp >
  const level=expert.has(key)?2:basic.has(key)||item.classList.contains("stylePicker")?0:1;
  detailItems.push({item,level,key:key||""});
 }
-let detail=0;
-function search(){
- const q=refs.controlSearchInput.value.trim().toLowerCase();
- for(const {item,level,key} of detailItems){const match=!q||(item.textContent+" "+key+" "+item.closest(".grp").querySelector("h4").textContent).toLowerCase().includes(q);item.classList.toggle("detailHidden",!q&&level>detail);item.classList.toggle("searchHidden",!match);}
- for(const sub of subs){const visible=detailItems.some(x=>sub.contains(x.item)&&!x.item.matches(".detailHidden,.searchHidden"));sub.classList.toggle("detailHidden",!visible);if(q&&visible)subfolds[subs.indexOf(sub)](false);}
- groups.forEach((g,i)=>{const visible=detailItems.some(x=>g.contains(x.item)&&!x.item.matches(".detailHidden,.searchHidden"));g.classList.toggle("detailHidden",!visible);if(q&&visible)folds[i](false);});
- refs.controlSearchStatus.textContent=q?groups.filter(g=>!g.classList.contains("detailHidden")).length+" matching panels (all detail levels)":"Type to filter controls. Ctrl+/ focuses this box.";
-}
-for(const b of panel.querySelectorAll("[data-pqv-detail]"))b.onclick=()=>{detail=["basic","advanced","expert"].indexOf(b.dataset.pqvDetail);for(const q of panel.querySelectorAll("[data-pqv-detail]"))q.setAttribute("aria-pressed",String(q===b));search();};
-function setSearchOpen(open){refs.controlSearchBox.hidden=!open;refs.controlSearchToggle.setAttribute("aria-expanded",String(open));if(open)refs.controlSearchInput.focus();else{refs.controlSearchInput.value="";search();}}
+let detail=0,shell=null,welcome=null;
+function search(){shell?.applyDetail(detail);shell?.search();}
+for(const b of panel.querySelectorAll("[data-pqv-detail]"))b.onclick=()=>{detail=["basic","advanced","expert"].indexOf(b.dataset.pqvDetail);for(const q of panel.querySelectorAll("[data-pqv-detail]"))q.setAttribute("aria-pressed",String(q===b));shell?.clearReveal();search();};
+function setSearchOpen(open){refs.controlSearchBox.hidden=!open;refs.controlSearchToggle.setAttribute("aria-expanded",String(open));if(open){refs.controlSearchInput.focus();shell?.search();}else{refs.controlSearchInput.value="";shell?.search();}}
 refs.controlSearchToggle.onclick=e=>{e.preventDefault();e.stopPropagation();setSearchOpen(refs.controlSearchBox.hidden);};
-refs.controlSearchInput.oninput=search;refs.controlSearchClear.onclick=()=>{refs.controlSearchInput.value="";search();refs.controlSearchInput.focus();};
-function searchShortcut(e){if((e.ctrlKey||e.metaKey)&&e.key==="/"){e.preventDefault();panel.open=true;setSearchOpen(true);}}
+refs.controlSearchInput.oninput=()=>shell?.search();refs.controlSearchClear.onclick=()=>{refs.controlSearchInput.value="";shell?.search();refs.controlSearchInput.focus();};
+function searchShortcut(e){if((e.ctrlKey||e.metaKey)&&e.key==="/"){e.preventDefault();panel.open=true;updatePanel();setSearchOpen(true);}}
 document.addEventListener("keydown",searchShortcut);panel.addEventListener("keydown",e=>{if(panel.ownerDocument!==document)searchShortcut(e);});
-search();
 function shortcuts(){alert("Wheel: zoom • Shift+wheel: pan\nDrag: pan or rectangle (Drag mode)\nRight drag: pan • double-click / R: fit\nZ: xy zoom, X/Y: axis zoom, O: off\nC: crosshair, M: clear marks, P: PNG\nCtrl+/: search controls\n?: shortcuts\nText boxes: drag / rotate / resize handles");}
 $("shortcuts").onclick=shortcuts;
 const guideSteps=[
  ["Data","Open or drop regular XYZ/Matrix/Field2D data. Multiple files appear in Datasets. Check the physical quantity and units."],
  ["Color Map","Choose the palette, normalization and range. For a series comparison use fixed ranges or shared colors."],
- ["Graph Details","Adjust figure geometry, label text, TeX, ticks and independent colorbars. Use Expert or the search box for detailed controls."],
+ ["Axes / Colorbars","Adjust figure geometry, label text, TeX, ticks and independent colorbars. Use Expert or the search box for detailed controls."],
  ["Text box","Add annotations and drag the text or its rotation/resize handles. Selection handles are not exported."],
  ["Plot Manager","Arrange up to eight panels; zero row/column means automatic placement. Set independent horizontal/vertical gaps."],
  ["Animation / Playback","Switch or play loaded datasets in order; use matching coordinate units and fixed color range when comparing frames."],
@@ -450,13 +454,13 @@ function viewerShortcut(e){if(e.ctrlKey||e.metaKey||e.altKey||e.target?.closest?
 }
 document.addEventListener("keydown",viewerShortcut);panel.addEventListener("keydown",e=>{if(panel.ownerDocument!==document)viewerShortcut(e);});
 for(const g of groups){const h=g.querySelector("h4"),b=document.createElement("button");b.type="button";b.className="helpBtn";b.textContent="?";b.title="Help: "+h.textContent;b.onclick=e=>{e.stopPropagation();alert(h.textContent.replace(/[+−?]/g,"").trim()+"\n"+[...g.querySelectorAll(".small")].map(t=>t.textContent).join("\n")+"\nUse the magnifier to find settings at any detail level.");};h.append(b);}
-function restorePanel(){if(!popup)return;const peer=popup;popup=null;clearInterval(popupTimer);popupTimer=null;main.append(panel);applyUIStyle();main.classList.remove("detached");panel.open=true;renderer?.schedule();try{if(!peer.closed)peer.close();}catch{}updatePanel();}
+function restorePanel(){if(!popup)return;const peer=popup;popup=null;clearInterval(popupTimer);popupTimer=null;main.append(panel);shell?.ownerChanged();applyUIStyle();main.classList.remove("detached");panel.open=true;renderer?.schedule();try{if(!peer.closed)peer.close();}catch{}updatePanel();}
 function openPanel(){
  if(popup){try{if(!popup.closed){popup.focus();return;}}catch{}restorePanel();}
  const url=new URL("./panel-control.html",location.href);url.hash=Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,"0")).join("");
  const peer=window.open(url.href,"_blank","popup,width=520,height=800");if(!peer){say("Popup blocked; use the embedded Control Panel.");return;}
  popup=peer;updatePanel();
- const attach=()=>{if(popup!==peer)return;try{if(peer.closed){restorePanel();return;}if(peer.location.origin!==url.origin||peer.location.pathname!==url.pathname||peer.location.hash!==url.hash){if(peer.location.href!=="about:blank")restorePanel();return;}const target=peer.document.getElementById("main");if(!target)return;if(panel.ownerDocument!==peer.document){target.append(panel);applyUIStyle();panel.open=true;main.classList.add("detached");updatePanel();peer.addEventListener("pagehide",restorePanel,{once:true});renderer?.schedule();}}catch{restorePanel();}};
+ const attach=()=>{if(popup!==peer)return;try{if(peer.closed){restorePanel();return;}if(peer.location.origin!==url.origin||peer.location.pathname!==url.pathname||peer.location.hash!==url.hash){if(peer.location.href!=="about:blank")restorePanel();return;}const target=peer.document.getElementById("main");if(!target)return;if(panel.ownerDocument!==peer.document){target.append(panel);shell?.ownerChanged();applyUIStyle();panel.open=true;main.classList.add("detached");updatePanel();peer.addEventListener("pagehide",restorePanel,{once:true});renderer?.schedule();}}catch{restorePanel();}};
  popupTimer=setInterval(attach,180);attach();
 }
 $("controlToggle").onclick=e=>{if(e.ctrlKey||e.metaKey){openPanel();return;}if(popup){restorePanel();return;}panel.open=!panel.open;updatePanel();};
@@ -557,6 +561,10 @@ $("configFile").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if
  const prev=plots.map(p=>({settings:p.settings,annotations:p.annotations,marks:p.marks,annotationIndex:p.annotationIndex,row:p.row,col:p.col})),old=settings,oldLayout=layoutState();
  try{plots.forEach((p,i)=>{p.settings=prepared[i];p.annotations=anns[i];p.marks=marks[i];p.annotationIndex=0;p.row=c.plots[i].row??0;p.col=c.plots[i].col??0;});settings={...active.settings};chooseAnnotation(0);applyLayout({cols,rows:layout.rows??0,gap,gapY:layout.gapY??gap,figureWidth:layout.figureWidth??0,figureHeight:layout.figureHeight??640,figureLock:layout.figureLock??false,figureResize:layout.figureResize??false,shareX:layout.shareX,shareY:layout.shareY,shareColor:layout.shareColor});layoutGrid();renderAll();lastLayout=layoutState();writePlacement();writeControls();}catch(e){plots.forEach((p,i)=>Object.assign(p,prev[i]));settings=old;applyLayout(oldLayout);layoutGrid();writePlacement();writeControls();annotationControls();throw e;}
  }else{const old=active.annotations[active.annotationIndex],legacy=c.settings.annotationRotation===undefined;try{if(legacy)active.annotations[active.annotationIndex]={...old,anchor:"baseline"};commit(data,checkedSettings(withLabels(migrateSettings(c.settings),data)));}catch(e){active.annotations[active.annotationIndex]=old;throw e;}}for(const p of plots)delete p.rectangleRestore;say("Config restored"+(c.schemaVersion===2&&c.plots?.length!==plots.length?" (active plot only; plot count differs)":""));}catch(e){fail(e);}finally{e.target.value="";}};
+shell=mountShell({panel,groups,subs,detailItems,folds,subfolds,refs,setSearchOpen,updatePanel,linkedMode,getDataInfo:()=>data?{name:sourceName,dimensions:data.descriptor.dimensions}:null});
+shell.applyDetail(detail);
+welcome=mountWelcome({linkedMode});
+mountToolbar({linkedMode,openPanel:key=>shell.open(key)});
 addPlot();
 if(linkedMode)startLinkedPlot();
 if(globalThis.MathJax?.startup?.promise)globalThis.MathJax.startup.promise.then(()=>{for(const p of plots){p.renderer.axisKey=null;p.renderer.schedule();}}).catch(()=>say("MathJax unavailable; plain-text labels remain supported."));
@@ -566,7 +574,7 @@ function startLinkedPlot(){
  const stateLabel=document.createElement("span");stateLabel.setAttribute("role","status");stateLabel.textContent="Waiting for 3DXR…";
  const standalone=document.createElement("a");standalone.href=new URL("index.html",location.href).href;standalone.target="_blank";standalone.rel="noopener";standalone.textContent="Open standalone 2Dmap";
  const dock=document.createElement("button");dock.type="button";dock.textContent="Dock in 3DXR";dock.hidden=window.parent!==window;dock.disabled=true;
- bar.append(label,stateLabel,dock,standalone);$("drop").before(bar);
+ bar.append(label,stateLabel,dock,standalone);$("topChrome").before(bar);
  if(window.parent!==window){refs.panelPos.value="bottom";refs.panelPos.onchange();panel.open=false;updatePanel();}
  $("drop").hidden=true;$("openFile").disabled=true;$("demo").disabled=true;file.disabled=true;
  for(const id of ["addPlot","dupPlot","delPlot","dataset","removeDataset","generateField","transformField","reloadData","animPlay","animPrev","animNext","animFrame","animExport"])if(refs[id])refs[id].disabled=true;

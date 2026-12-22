@@ -1,0 +1,133 @@
+/* SPDX-License-Identifier: MPL-2.0 — 2Dmap layout adapter for shared 3DXR UI. */
+:root{--pqv-ui-ink:#19172c;--pqv-ui-text:#19172c;--pqv-ui-line:#d6d7e9;--pqv-ui-soft:#f2ecff;--pqv-ui-active-bg:#f2eaff;--pqv-ui-accent:#7226dc;--pqv-ui-muted:#776e89;--pqv-ui-surface:#fff;--pqv-theme-panel:#fcfcff;--panelW:25vw}
+body{margin:10px 12px 12px 16px;color:var(--pqv-ui-ink)}
+body[data-theme=dark]{--pqv-ui-ink:#f3eef8;--pqv-ui-text:#f3eef8;--pqv-ui-line:#57536b;--pqv-ui-soft:#3b334e;--pqv-ui-active-bg:#443759;--pqv-ui-accent:#b48ef9;--pqv-ui-muted:#ccc0da;--pqv-ui-surface:#30303a;--pqv-theme-panel:#292733}
+#titleRow{height:36px;min-height:36px;display:flex;align-items:center;justify-content:flex-end;gap:7px;margin:0 0 6px;position:relative}
+#headerActions{display:flex;align-items:center;gap:7px;margin-left:auto}
+#titleRow .pqcaPanelIconBtn{width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid #aaa;box-shadow:0 2px 7px #0003;color:#222}
+#titleRow .pqcaPanelIconBtn svg{width:22px;height:22px}
+#titleRow .pqcaPanelIconBtn.active{background:#1976d2;color:white;box-shadow:0 0 5px #1976d288}
+#main{display:flex;gap:12px;align-items:stretch;min-width:0;height:calc(100dvh - 64px)}
+#plotWrap{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;align-items:stretch}
+#plotStage{position:relative;flex:1;min-width:0;min-height:350px;border:1px solid #c8cdd4;overflow:hidden;background:white;display:flex;flex-direction:column;box-sizing:border-box}
+#main #plotGrid{width:100%;min-width:0;max-width:100%;border:0;box-sizing:border-box;flex:none}
+#main #plotGrid.pqAutoSize{height:100%!important;flex:1;min-height:0;grid-template-rows:minmax(0,1fr)!important}
+#plotGrid.pqAutoSize .plotCell{min-height:0}
+#main #plotGrid.figureExplicit{width:min(100%,var(--figure-width))}
+#main.mainBottom{flex-direction:column;height:auto}
+#main.mainBottom #plotWrap{width:100%;min-height:480px}
+#main.mainBottom #plotStage{min-height:480px}
+#main.mainBottom #plotGrid.pqAutoSize{height:640px!important;min-height:640px!important;flex:none}
+#main.panelCollapsed #plotWrap,#main.detached #plotWrap{width:100%}
+#controlPanel:not(.pqReady){visibility:hidden}
+#main #controlPanel[open]{box-sizing:border-box;display:flex;flex-direction:column;position:relative;padding:8px 12px 0;flex:none;width:var(--panelW);min-width:min(300px,45vw);max-width:65vw;height:100%;resize:both;overflow:hidden;background:var(--pqv-theme-panel)!important;color:var(--pqv-ui-ink)!important}
+#controlPanel[open]::details-content{display:flex;flex-direction:column;flex:1;min-height:0;overflow:visible}
+#controlPanel.pqModern[open]>summary{position:relative;top:auto;width:100%;display:flex!important;min-height:41px;flex:none;align-items:center;padding:0 2px 6px!important;gap:5px!important;box-sizing:border-box;cursor:default;background:var(--pqv-theme-panel)!important;color:var(--pqv-ui-ink)}
+#controlPanel.pqModern[open]>summary>b{font-size:var(--uiFontSize,14px)!important;flex:1;min-width:0;font-weight:700;color:var(--pqv-ui-ink)}
+#controlPanel.pqModern #pqvControlTop{position:relative;top:auto;padding:0;z-index:100;flex:none;height:0;min-height:0;background:transparent!important}
+#controlPanel.pqModern #pqvSettingsDetail{margin:0;padding:0;border:0;background:none}
+#controlPanel.pqModern #pqvSettingsDetail .pqvPluginUiRow{flex-wrap:nowrap;gap:0;padding:0}
+#controlPanel.pqModern #pqvSettingsDetail button{white-space:nowrap;min-height:27px;font-size:calc(var(--uiFontSize,14px)*.79);padding-inline:5px}
+#controlPanel.pqModern #controlSearchToggle{flex:none;width:29px;height:29px;border-radius:7px;border:1px solid #c9cce2;background:#fafaff;color:var(--pqv-ui-ink);padding:0}
+#controlPanel.pqModern #controlSearchBox:not([hidden]){position:absolute;inset:3px 5px auto 53px;z-index:100;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;background:var(--pqv-theme-panel);margin:0;padding:7px}
+#controlPanel.pqModern .controlSearchLabel{font-size:0!important;display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:nowrap;padding:0 6px}
+#controlPanel.pqModern .controlSearchLabel input{width:100%;min-width:0!important;flex:1;border:0;padding:5px 0;color:inherit}
+#controlPanel.pqModern #controlSearchClear{min-height:30px;border:1px solid var(--line);border-radius:6px}
+#controlPanel.pqModern #pqvSearchResults{grid-column:1/-1;max-height:min(42dvh,265px);overflow:auto}
+#controlPanel.pqModern .pqvSearchTarget{outline:1px solid #7226dc;outline-offset:2px;border-radius:5px}
+.pqShellBody{min-height:0;position:relative;display:flex;flex:none;gap:7px;overflow:visible;max-height:100%;padding:0}
+.pqNavHost{flex:0 0 46px;position:relative;min-height:0}
+#controlPanel .pqNavRail{height:100%;width:46px;position:absolute;inset:0 auto 0 0;border-radius:10px 10px 0 0;padding:4px;z-index:5;scrollbar-width:none}
+#controlPanel .pqNavRail button{min-height:40px;max-width:none;display:flex;justify-content:flex-start;align-items:center;gap:8px;white-space:nowrap}
+#controlPanel .pqNavRail button svg{width:20px;height:20px;flex:none}
+#controlPanel .pqNavRail[data-show-names]{width:190px;z-index:10}
+#controlPanel .pqShellContent{flex:1;min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;padding:0 3px 8px 0}
+#controlPanel .pqShellContent .grp{margin:0;padding:6px;background:white!important;color:var(--pqv-ui-ink);border:1px solid var(--line);border-radius:10px}
+#controlPanel .pqShellContent .grp h4{margin:0 0 6px;padding:2px;display:flex;align-items:center;gap:7px;min-height:30px;font-size:calc(var(--uiFontSize,14px)*1.05);border-bottom:1px solid var(--line)}
+#controlPanel .pqShellContent .grp h4 .helpBtn{margin-left:auto;min-width:26px;height:26px;border:0;background:#eee5ff;color:#7226dc;border-radius:7px}
+#controlPanel .pqShellContent .grp :is(input:not([type=checkbox]):not([type=range]),select,button){min-height:2em;box-sizing:border-box;border-color:#c9cce2}
+#controlPanel .pqShellContent .subgrp{background:#fff;border-color:var(--line)}
+#controlPanel .pqShellContent .grp .grpToggle{color:#7226dc}
+#controlPanel .pqShellContent .grp button,#controlPanel .pqShellContent .grp label{font-size:calc(var(--uiFontSize,14px)*.92857)}
+#controlPanel .pqPanelLayout{margin-top:9px;border-top:1px solid var(--line);padding:5px 0;display:grid;gap:5px}
+.pqPanelLayout h5{margin:2px 0;font-size:.9em}.pqPanelLayout #collapseAll{display:block!important;width:auto!important;font-size:.9em!important;min-height:28px}
+.pqInactive{display:none!important}
+#controlPanel .pqStatusView{min-width:0;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--pqv-ui-surface,#fff);color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqStatusHeading{display:flex;align-items:center;min-height:30px;margin:0 0 6px;padding:2px;border-bottom:1px solid var(--line);font-size:calc(var(--uiFontSize,14px)*1.05);line-height:1.34;font-weight:700}
+#controlPanel .pqStatusLabel{margin:0 0 4px;font-size:calc(var(--uiFontSize,14px)*.92857);font-weight:650;line-height:1.35;color:var(--pqv-ui-muted,#4d465b)}
+#controlPanel .pqStatusMessage{margin:0;border:0;border-radius:7px;padding:7px 9px;background:var(--pqv-ui-soft,#f2ecff);color:var(--pqv-ui-ink,#19172c);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+#controlPanel .pqStatusMessage.pqStatusMessageError{background:#fce8e9;color:#85202a}
+body[data-theme=dark] #controlPanel .pqStatusMessage.pqStatusMessageError{background:#54242b;color:#ffe4e6}
+#status{position:fixed;left:16px;right:auto;bottom:8px;z-index:99;max-width:calc(100% - 32px);margin:0;background:#fff9;border:1px solid #ddd;display:none}
+#status.pqStatusError{display:block}
+#main.mainBottom #controlPanel[open]{width:100%;height:min(640px,75dvh);min-width:0;max-width:none}
+body.popout{margin:8px}body.popout #main{display:block;height:calc(100dvh - 60px)}
+body.popout #main #controlPanel[open]{width:100%;max-width:none;min-width:0;height:100%;resize:none}
+@media(max-width:760px){
+ body{margin:8px}#titleRow{height:36px;margin-bottom:0;gap:4px}#headerActions{gap:4px}#titleRow .pqcaPanelIconBtn{width:35px;height:35px}
+ #main{height:calc(100dvh - 52px);flex-direction:column;gap:0}#plotWrap{width:100%;flex:1;min-height:0}#plotStage{min-height:220px}
+ #main #plotGrid.pqAutoSize{height:100%!important;min-height:0;grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr)!important;grid-auto-rows:minmax(0,1fr)!important}
+ #main #controlPanel[open]{position:fixed;inset:auto 8px 8px;z-index:100;width:auto;min-width:0;max-width:none;height:min(65dvh,620px);resize:none;padding:7px 8px 0}
+ #controlPanel .pqNavRail{width:48px}#controlPanel .pqNavRail button{min-height:44px}.pqNavHost{flex-basis:48px}
+ #controlPanel .pqShellContent .grp :is(input:not([type=checkbox]):not([type=range]),select,button){min-height:2.6em}
+ #controlPanel.pqModern[open]>summary{gap:4px!important}
+ body.popout #main #controlPanel[open]{position:relative;inset:auto;height:100%;width:100%}
+ body.pqLinked #main #controlPanel[open]{position:relative;inset:auto;width:100%;height:min(65dvh,620px)}
+}
+@media(max-width:360px){#titleRow .pqcaPanelIconBtn{width:32px;height:34px}}
+/* 2D axes and labels must never be hidden behind the floating tools. */
+#plotStage{padding-bottom:52px}
+#plotStage>#plotGrid.pqAutoSize{height:100%!important;min-height:0;flex:1}
+#controlPanel.pqModern[open]>summary{min-height:49px}
+@media(max-width:760px){#plotWrap>#topChrome{margin-bottom:4px}#plotStage{padding-bottom:58px}
+ #titleRow.pqvWelcomeCompactRow + #plotActionSources + #main{height:calc(100dvh - 62px)}
+ #controlPanel.pqModern[open]>summary{min-height:42px}
+}
+#controlPanel.pqModern .pqPanelLayout #collapseAll{display:block!important;font-size:.9em!important;width:auto!important}
+#controlPanel.pqModern .pqPanelLayout #collapseAll::before{display:none}
+/* Explicit-height figures and multiplots remain scrollable, unlike the fixed dock. */
+.pqPlotScroll{flex:1;min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
+#main .pqPlotScroll>#plotGrid.pqAutoSize{height:100%!important;flex:1;min-height:0}
+#main .pqPlotScroll>#plotGrid:not(.pqAutoSize){flex:none;min-height:350px}
+#main.mainBottom .pqPlotScroll{min-height:640px}
+/* Match the 3DXR phone panel: plot-first startup, full-height panel on request. */
+@media(max-width:760px){
+ body.pqSharedShell:not(.pqLinked) #main #controlPanel[open]{inset:52px 8px 8px;height:auto;min-height:0;max-height:none}
+ body.pqSharedShell:not(.pqLinked):has(#titleRow.pqvWelcomeCompactRow) #main #controlPanel[open]{top:62px}
+ body.pqSharedShell:not(.pqLinked) #main.mainBottom #controlPanel[open]{height:auto}
+}
+
+/* Header contents use the selected font at all widths. JavaScript selects the
+   layout from measured intrinsic widths, not viewport breakpoints or font shrinking. */
+#main #controlPanel.panel.pqModern[open]>summary{
+ display:grid!important;grid-template-columns:minmax(0,1fr) max-content auto;
+ grid-template-areas:"title detail search";align-items:center;row-gap:5px!important;
+}
+#main #controlPanel.panel.pqModern.pqHeaderStacked[open]>summary{
+ grid-template-columns:minmax(0,1fr) auto;
+ grid-template-areas:"title search" "detail detail";
+}
+#main #controlPanel.panel.pqModern[open]>summary>b{
+ grid-area:title;min-width:0;font-size:var(--uiFontSize,14px)!important;
+ line-height:1.25;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;
+}
+#main #controlPanel.panel.pqModern[open]>summary>#pqvSettingsDetail{
+ grid-area:detail;min-width:0;max-width:none;width:auto;
+}
+#main #controlPanel.panel.pqModern[open]>summary #pqvSettingsDetail .pqvPluginUiRow{
+ flex-wrap:wrap;gap:0;overflow:visible;min-width:0;
+}
+#main #controlPanel.panel.pqModern[open]>summary #pqvSettingsDetail button{
+ flex:1 0 auto;white-space:nowrap;min-width:max-content;
+ font-size:calc(var(--uiFontSize,14px)*.79);line-height:1.2;
+ min-height:max(27px,2.25em);padding-inline:.43em;
+}
+#main #controlPanel.panel.pqModern[open]>summary>#controlSearchToggle{
+ grid-area:search;align-self:center;margin:0;
+ width:max(29px,calc(var(--uiFontSize,14px)*2.07));
+ height:max(29px,calc(var(--uiFontSize,14px)*2.07));
+}
+#main #controlPanel.panel.pqModern[open]>summary>#controlSearchToggle svg{
+ width:max(18px,calc(var(--uiFontSize,14px)*1.28));
+ height:max(18px,calc(var(--uiFontSize,14px)*1.28));
+}

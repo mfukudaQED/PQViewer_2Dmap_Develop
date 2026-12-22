@@ -1,0 +1,69 @@
+/* SPDX-License-Identifier: MPL-2.0 — shared glyph inspector. */
+/* SPDX-License-Identifier: MPL-2.0 — shared Contour inspector. */
+#controlPanel .pqShellContent .grp.pqGlyphPanel{padding:6px;container-type:inline-size}
+#controlPanel .pqShellContent .pqGlyphPanel>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqGlyphPanel>h4 .grpToggle,#controlPanel .pqGlyphPanel .subTitle .subToggle{display:none!important}
+#controlPanel .pqGlyphPanel>h4>.helpBtn{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqGlyphPanel .pqGlyphTabs{display:flex;gap:2px;padding:2px;flex-wrap:nowrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px;overflow:auto;scrollbar-width:thin}
+#controlPanel .pqGlyphPanel .pqGlyphTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqGlyphPanel .pqGlyphTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqGlyphPanel>.grid[data-pqv-glyph-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqGlyphPanel .pqvGlyphSection{display:flex;flex-direction:column;gap:6px;padding:10px 1px;border-bottom:1px solid var(--line,#d6d7e9);min-width:0;box-sizing:border-box}
+#controlPanel .pqGlyphPanel .pqvGlyphSection:first-of-type{padding-top:3px}
+#controlPanel .pqGlyphPanel .pqvGlyphSection:last-child{border-bottom:0;padding-bottom:3px}
+#controlPanel .pqGlyphPanel .pqvGlyphSection[hidden],#controlPanel .pqGlyphPanel [hidden]{display:none!important}
+#controlPanel .pqGlyphPanel .pqvGlyphCaption{font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;margin:0;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqGlyphPanel button:disabled{opacity:.5;cursor:not-allowed}
+#controlPanel:not(.pqNavActive) .pqGlyphPanel .pqGlyphTabs{display:flex!important}
+#controlPanel .pqGlyphPanel>h4>.helpBtn{display:inline-grid;place-items:center;padding:0}
+#controlPanel .pqGlyphPanel>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqGlyphPanel .pqvGlyphSection{border-bottom:0}
+#controlPanel .pqGlyphPanel .pqvGlyphSection:not([hidden]):has(~ .pqvGlyphSection:not([hidden])){border-bottom:1px solid var(--line,#d6d7e9)}
+#controlPanel .pqGlyphPanel .pqvGlyphSection[hidden],#controlPanel .pqGlyphPanel [hidden]{display:none!important}
+#controlPanel .pqGlyphPanel .pqvGlyphNote{font-size:calc(var(--uiFontSize,14px)*.90);line-height:1.38;color:var(--pqv-ui-muted,#4d465b);margin:0}
+#controlPanel .pqGlyphPanel .pqvGlyphSection[hidden],#controlPanel .pqGlyphPanel [hidden]{display:none!important}
+#controlPanel .pqGlyphPanel .pqvGlyphSection[hidden],#controlPanel .pqGlyphPanel [hidden]{display:none!important}
+#controlPanel .pqGlyphPanel .pqvGlyphSection>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11em);align-items:center;gap:5px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqGlyphPanel .pqvGlyphSection>label:has(>input[type=checkbox]){display:flex;align-items:center;gap:5px;min-height:2.05em}
+#controlPanel .pqGlyphPanel label>input[type=checkbox]{width:auto;min-height:0;accent-color:var(--pqv-ui-accent,#7226dc);margin:0}
+#controlPanel .pqGlyphPanel .pqvGlyphSection>label:has(>input[type=color]){display:flex;justify-content:flex-start;gap:9px;align-items:center;min-height:2.05em}
+#controlPanel .pqGlyphPanel input[type=color]{box-sizing:border-box;width:3em;min-height:2.05em;height:2.05em;padding:3px;border:1px solid #c9cce2;border-radius:6px;background:#fafaff}
+#controlPanel .pqGlyphPanel input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#controlPanel .pqGlyphPanel input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}
+#controlPanel .pqGlyphPanel .pqvGlyphSliderRow{display:grid;grid-template-columns:5.3em minmax(0,1fr) 4em;align-items:center;gap:6px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqGlyphPanel .pqvGlyphSliderLabel{display:contents!important}
+#controlPanel .pqGlyphPanel .pqvGlyphSliderCaption{grid-column:1;grid-row:1}
+#controlPanel .pqGlyphPanel .pqvGlyphSliderLabel>input{grid-column:3;grid-row:1;text-align:center;font-variant-numeric:tabular-nums}
+#controlPanel .pqGlyphPanel .pqvGlyphRange{grid-column:2;grid-row:1;width:100%;min-width:0;height:2.05em;margin:0;padding:0;border:0;border-radius:5px;appearance:none;-webkit-appearance:none;background:transparent;box-shadow:none;cursor:pointer;touch-action:pan-y;--pqvGlyphFill:0%;--pqvGlyphAccent:var(--pqv-ui-accent,#7226dc);--pqvGlyphTrack:var(--pqv-ui-line,#ded4e9)}
+#controlPanel .pqGlyphPanel .pqvGlyphRange::-webkit-slider-runnable-track{height:.28em;border-radius:3px;background:linear-gradient(to right,var(--pqvGlyphAccent) var(--pqvGlyphFill),var(--pqvGlyphTrack) var(--pqvGlyphFill))}
+#controlPanel .pqGlyphPanel .pqvGlyphRange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;margin-top:-.36em;width:1em;height:1em;border-radius:50%;background:var(--pqvGlyphAccent);border:0}
+#controlPanel .pqGlyphPanel .pqvGlyphRange::-moz-range-track{height:.28em;border-radius:3px;background:var(--pqvGlyphTrack)}
+#controlPanel .pqGlyphPanel .pqvGlyphRange::-moz-range-progress{height:.28em;border-radius:3px;background:var(--pqvGlyphAccent)}
+#controlPanel .pqGlyphPanel .pqvGlyphRange::-moz-range-thumb{width:1em;height:1em;border-radius:50%;background:var(--pqvGlyphAccent);border:0}
+#controlPanel .pqGlyphPanel .pqvGlyphRange:focus-visible{outline:2px solid var(--pqvGlyphAccent);outline-offset:2px}
+#controlPanel .pqGlyphPanel .pqvGlyphSection[hidden],#controlPanel .pqGlyphPanel [hidden]{display:none!important}
+
+@media(pointer:coarse){#controlPanel .pqGlyphPanel .pqvGlyphRange{min-height:44px}}
+#controlPanel .pqGlyphPanel .pqvGlyphSliderRow:has(.pqvSearchTarget){outline:1px solid var(--pqv-ui-accent,#7226dc);outline-offset:2px;border-radius:5px}
+#controlPanel .pqGlyphPanel .pqvGlyphSection>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11em);align-items:center;gap:5px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqGlyphPanel .pqvGlyphSection>label>select{box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px}
+#controlPanel .pqGlyphPanel :is(.pqvGlyphSection>label,.pqvGlyphSliderLabel)>input[type=number]{box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px}
+#controlPanel .pqGlyphPanel .pqvGlyphSection>label:has(>input[type=checkbox]){display:flex;align-items:center;gap:5px;min-height:2.05em}
+#controlPanel .pqGlyphPanel .pqvGlyphSection>label:has(>#glyphPalette){grid-template-columns:minmax(0,1fr)}
+#controlPanel .pqGlyphPanel .pqvGlyphNote{font-size:calc(var(--uiFontSize,14px)*.90);line-height:1.38;color:var(--pqv-ui-muted,#4d465b);margin:0}
+#controlPanel .pqGlyphPanel .stylePicker{display:block;min-width:0;width:100%}
+#controlPanel .pqGlyphPanel .stylePickerBtn{width:100%;min-height:2.05em;height:auto;display:flex;align-items:center;gap:7px;border:1px solid #c9cce2;background:#fafaff;border-radius:6px;padding:5px 7px;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqGlyphPanel .pqvGlyphGradient{display:block;height:1em;flex:1 1 auto;min-width:0;border:1px solid #babacb;border-radius:4px;box-sizing:border-box}
+#controlPanel .pqGlyphPanel .paletteMenu{position:static;width:100%;max-height:240px;margin-top:4px;padding:4px;border:1px solid #c9cce2;background:#fafaff;box-shadow:none;border-radius:7px}
+#controlPanel .pqGlyphPanel .paletteMenu button{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;text-align:left;gap:5px;margin:1px 0;padding:4px 5px;min-height:2.05em;height:auto;white-space:normal;overflow-wrap:anywhere;font-size:calc(var(--uiFontSize,14px)*.9);border:0;box-shadow:none;color:var(--pqv-ui-ink,#19172c);background:transparent}
+#controlPanel .pqGlyphPanel .paletteMenu button.active{background:var(--pqv-ui-soft,#f3ebff);color:var(--pqv-ui-strong,#5b2f98);font-weight:650}
+#controlPanel .pqGlyphPanel .paletteMenu .swatch{height:1em;width:100%;min-width:0;box-sizing:border-box;border:1px solid #babacb;border-radius:4px}
+#controlPanel .pqGlyphPanel .pqvGlyphSection[hidden],#controlPanel .pqGlyphPanel [hidden]{display:none!important}
+@container(max-width:235px){#controlPanel .pqGlyphPanel .pqGlyphTabs>button{font-size:calc(var(--uiFontSize,14px)*.80);padding-inline:2px}}
+@media(pointer:coarse){#controlPanel .pqGlyphPanel .pqGlyphTabs>button,#controlPanel .pqGlyphPanel .stylePickerBtn,#controlPanel .pqGlyphPanel .paletteMenu button,#controlPanel .pqGlyphPanel .pqvGlyphSection>label>input:not([type=checkbox]),#controlPanel .pqGlyphPanel .pqvGlyphSection>label>select,#controlPanel .pqGlyphPanel .pqvGlyphSliderLabel>input{min-height:44px}}
+#controlPanel .pqGlyphPanel .pqvGlyphSection>label:has(>#glyphLengthMode,>#glyphColorMode,>#glyphMagnitudeSource){grid-template-columns:max-content minmax(0,1fr)}
+#controlPanel .pqGlyphPanel [data-glyph-tab=Color]>label:has(>#glyphColorMode,>#glyphMagnitudeSource,>[data-setting=glyphRange],>[data-setting=glyphMin],>[data-setting=glyphMax]){grid-template-columns:3.2em minmax(0,1fr)}
+
+#controlPanel .pqGlyphPanel .pqGlyphMinor{font-size:calc(var(--uiFontSize,14px)*.93);font-weight:650;color:var(--pqv-ui-muted,#4d465b)}
+
+#controlPanel .pqGlyphPanel .pqvGlyphSection.pqFramedFieldset{box-sizing:border-box}

@@ -1,4 +1,6 @@
-# PQViewer (2Dmap)
+# PQViewer 2Dmap
+
+**Develop preview · v0.4.0-dev.1**
 
 **Independent scientific colormaps, contours and publication figures**
 
@@ -14,7 +16,7 @@ A local-data, browser-based scientific plotting application in the PQViewer fami
 
 | Data & scientific plot | Figure editing | Output |
 | --- | --- | --- |
-| CSV, TSV, DAT, TXT, matrix, Field2D JSON | 3DXR-style collapsible Control Panel | PNG |
+| CSV, TSV, DAT, TXT, matrix, Field2D JSON | 3DXR-style Control Panel with Quick Access | PNG |
 | Heatmap, contours, overlay | Multiple plots, shared axes and color range | Hybrid PDF |
 | Vector arrows, symmetric tensor axes/ellipses | Per-plot settings, MathJax labels, text boxes, marks | Numerical CSV |
 | Nine palettes, masks, log/linear scales | Right/bottom panel or separate Control window | Config JSON |
@@ -27,9 +29,9 @@ Serve the directory locally (ES modules require HTTP):
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://localhost:8000/. The Demo menu offers scalar, contour, vector, tensor and multiplot examples. Load your own file by drag-and-drop or Open. Add, duplicate, delete or select plots in Plot Manager. Click the top-right gear to show or hide the Control Panel; Ctrl/Cmd-click the gear to detach it. Basic, Advanced and Expert change control visibility only. The magnifier opens function search across all detail levels.
+Open http://localhost:8000/. The Demo menu offers scalar, contour, vector, tensor and multiplot examples. Load your own file by drag-and-drop or Open. Add, duplicate, delete or select plots in Plot Manager. Use Control Panel to open the inspector; Ctrl/Cmd-click its button to detach it. Quick Access shows your plugin shortcuts; Customize allows reordering and adding or removing shortcuts. The left navigation rail opens individual plugins. Basic, Advanced and Expert change control visibility only. The magnifier opens function search across all detail levels.
 
-GitHub Pages: after publishing the public candidate to the repository main branch, choose Settings → Pages → GitHub Actions and run the existing Deploy PQViewer 2Dmap workflow. The public viewer is available at https://mfukudaqed.github.io/PQViewer_2Dmap/. A new local candidate is not live until deployed.
+Develop Pages: in the Develop repository, select Settings → Pages → GitHub Actions and run the Deploy PQViewer 2Dmap Develop workflow from main. The intended Develop URL is https://mfukudaqed.github.io/PQViewer_2Dmap_Develop/. The [stable viewer](https://mfukudaqed.github.io/PQViewer_2Dmap/) remains separate.
 
 ### Data format
 
@@ -69,7 +71,7 @@ Revision 08 keeps the Control Panel header, detail level and expanded search fix
 
 ## Current status
 
-v0.3.0 (M3c): independent viewer, up to eight plots, vector/tensor overlays, multi-panel PNG and hybrid PDF. Desktop Chromium, touch emulation and Control window tested. Physical iOS/Safari and maximum-size stress tests remain unverified. Live Slice requires the paired 3DXR release; direct standalone Cube/FieldCube loading and reverse selection synchronization are not supported.
+v0.4.0-dev.1: a redesigned shared UI for the independent viewer, retaining up to eight plots, vector/tensor overlays, multi-panel PNG and hybrid PDF. The previous stable v0.3.0 was tested in Chromium and touch emulation. This Develop UI passed DOM and numerical regression tests; real-browser interaction and physical-device testing remain pending. See [release notes](RELEASE_NOTES.md). Live Slice requires the paired 3DXR release; direct standalone Cube/FieldCube loading and reverse selection synchronization are not supported.
 
 ## License
 
@@ -77,4 +79,6 @@ Application code: MPL-2.0. See [LICENSE](LICENSE) and [third-party notices](THIR
 
 ## Live Slice and vector/tensor maps
 
-In standalone 2Dmap, choose the map component independently of glyph settings; choose magnitude-scaled or fixed vector lengths and magnitude-based or fixed colors. In paired 3DXR plugin-preview-v2-09, use Slice → Show alongside 3D or Open linked 2D plot. The same-origin viewer forwards only the sampled plane in memory, without Field2D JSON. Changes to the plane refresh the plot while preserving its appearance. PNG/PDF/CSV export becomes available when the full-resolution result arrives. Direct Cube/FieldCube loading is performed in 3DXR, not standalone 2Dmap. Physical mobile devices and XR remain unverified for this integration.
+In standalone 2Dmap, choose the map component independently of glyph settings; choose magnitude-scaled or fixed vector lengths and magnitude-based or fixed colors. In the stable pairing with 3DXR plugin-preview-v2-09, use Slice → Show alongside 3D or Open linked 2D plot. The same-origin viewer forwards only the sampled plane in memory, without Field2D JSON. Changes to the plane refresh the plot while preserving its appearance. PNG/PDF/CSV export becomes available when the full-resolution result arrives. Direct Cube/FieldCube loading is performed in 3DXR, not standalone 2Dmap. Physical mobile devices and XR remain unverified for this integration.
+
+The Develop preview retains the stable Live Slice protocol and parent path validation. Connecting the independent Develop applications is a separate integration check.

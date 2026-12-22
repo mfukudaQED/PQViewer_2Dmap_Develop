@@ -11,6 +11,15 @@ Project-owned source is covered by MPL-2.0. Existing PQViewer_3DXR SpatialPlot2D
 - PDF: jsPDF 3.0.3 and svg2pdf.js 2.5.0 UMD distributions from npm via jsDelivr, MIT. Main license files and upstream dependency license texts in assets/licenses. Release-lockfile dependencies include @babel/runtime, fflate, fast-png, iobuffer, cssesc, font-family-papandreou, specificity, svgpath. Optional HTML/canvas conversion packages are not used.
 - Reference source: https://github.com/parallax/jsPDF/tree/v3.0.3 and https://github.com/yWorks/svg2pdf.js/tree/v2.5.0.
 
-The public preview excludes private development records, test fixtures and Git history.
+This distribution excludes private development records, test fixtures and private development history.
 
 M2 Revision 02: Control Panel gear SVG, search button SVG, settings detail buttons and selected UI CSS reused from sibling PQViewer_3DXR `viewer3d/preview/index.html` (MPL-2.0). Adapted event bindings in app.js.
+
+## Shared PQViewer UI
+
+The welcome card markup and CSS, logo, Jost title font subset, plugin launcher,
+navigator SVG and presentation rules, and viewport toolbar glyphs and styles
+originate from PQViewer_3DXR Develop commit 7644a0f8e4365bfb05a5699ede752f0359482dee.
+The 2Dmap integration preserves the existing 2D scientific processing and uses
+2D-specific actions, plugin entries and browser-local preference keys.
+Jost is licensed under the SIL Open Font License 1.1; see assets/licenses/Jost-OFL.txt.

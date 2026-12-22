@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: MPL-2.0; shared PQViewer 3DXR viewport quick-controls styles, scoped to 2Dmap plot stage. */
+#plotActionSources{display:none!important}
+#plotStage{position:relative;min-width:0}
+#plotStage #plotQuickButtons,#plotStage #pqvViewportQuickGroup,#plotStage .pqvViewportPanel{--pqv-q-line:#c9d7e9;--pqv-q-bg:#f8fbff;--pqv-q-tint:#eaf2fc;--pqv-q-text:#233a54;--pqv-q-blue:#2268b9}
+#plotStage #plotQuickButtons{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;z-index:21;gap:2px;padding:3px;border:1px solid var(--pqv-q-line);border-radius:13px;background:var(--pqv-q-bg);box-shadow:0 4px 15px #2843641f;pointer-events:auto;color:var(--pqv-q-text)}
+#plotQuickButtons button{flex:0 0 auto;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--pqv-q-text);box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#plotQuickButtons button:not(:disabled):hover{background:var(--pqv-q-hover,#eef3f9)}
+#plotQuickButtons button:is([aria-pressed=true],[aria-expanded=true]),#plotQuickButtons button:is([aria-pressed=true],[aria-expanded=true]):hover{background:var(--pqv-q-tint,#eaf2fc);color:var(--pqv-q-blue,#2268b9)}
+#plotQuickButtons button:focus-visible,.pqvViewportPanel :is(button,input):focus-visible{outline:2px solid #2268b9;outline-offset:1px}
+#plotQuickButtons button:disabled{opacity:.48;cursor:not-allowed}
+.pqvViewportButton{display:inline-grid;place-items:center;font:inherit}
+#plotQuickButtons button svg{width:22px;height:22px;display:block}
+#pqvViewportQuickGroup{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:3px;margin-left:2px;width:max-content;box-sizing:border-box;border:1px solid var(--pqv-q-line);border-radius:13px;background:#f5f9fef2;color:var(--pqv-q-text);box-shadow:0 4px 15px #2843641f}
+#plotQuickButtons [hidden],#plotStage .pqvViewportPanel[hidden]{display:none!important}
+#plotQuickButtons #pqvQuickMore{display:none}
+#plotQuickButtons:not(.pqvViewportCompact) :is(#pqvViewportQuickGroup,.pqvOverflowItem){display:contents}
+.pqvOverflowItem>span{display:none}
+#plotStage #plotQuickButtons.pqvViewportCompact{left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));gap:3px;padding:2px;border-radius:12px;background:var(--pqv-q-bg);border:1px solid var(--pqv-q-line)}
+#plotQuickButtons.pqvViewportCompact>button{width:clamp(34px,calc((100vw - 44px)/6),44px);height:44px}
+#plotQuickButtons.pqvViewportCompact #pqvQuickMore{display:inline-grid}
+#pqvQuickMore[aria-expanded=true] svg{transform:rotate(90deg)}
+#plotQuickButtons.pqvViewportCompact #pqvViewportQuickGroup{position:absolute;left:0;bottom:calc(100% + 7px);margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(296px,var(--pqv-quick-room,296px));padding:6px;background:var(--pqv-q-bg);max-height:calc(var(--pqv-quick-plot-height,420px) - 68px);overflow:auto;overscroll-behavior:contain}
+#plotQuickButtons.pqvViewportCompact .pqvOverflowItem{display:grid;grid-template-rows:44px auto;align-items:center;justify-items:center;min-width:0;position:relative;text-align:center;color:var(--pqv-q-text);border-radius:8px}
+#plotQuickButtons.pqvViewportCompact .pqvOverflowItem button{width:100%;height:100%;border-radius:8px}
+#plotQuickButtons.pqvViewportCompact .pqvOverflowItem>span{display:block;pointer-events:none;padding:0 1px 3px;font:11px/1.15 var(--uiFont,system-ui)}
+#plotStage .pqvViewportPanel{position:absolute;z-index:22;box-sizing:border-box;overflow:auto;background:var(--pqv-q-bg);color:var(--pqv-q-text);border:1px solid var(--pqv-q-line);border-radius:12px;padding:5px;box-shadow:0 8px 24px #20375426;font:13px/1.25 var(--uiFont,system-ui),sans-serif;touch-action:pan-y;--pqv-control:32px}
+#plotStage .pqvActionMenu{width:min(212px,calc(100% - 16px));display:grid;gap:3px;padding:6px}
+#plotStage .pqvActionMenu button{border:0;min-height:var(--pqv-control);text-align:left;background:transparent;color:inherit;font:inherit}
+#plotStage .pqvActionMenu button:hover:not(:disabled),#plotStage .pqvActionMenu button[aria-pressed=true]{background:var(--pqv-q-tint);color:var(--pqv-q-blue)}
+#plotStage .pqvActionMenu button:disabled{opacity:.5;cursor:not-allowed}
+#plotStage .pqvViewportPanel.pqvCompactMenu{width:225px;max-width:calc(100% - 18px);gap:3px;padding:7px}
+#plotStage .pqvViewportPanel.pqvViewQuickMenu{width:252px}
+#plotStage .pqvCompactMenu .pqvQuickMenuRow{display:flex;align-items:center;gap:8px;min-height:31px;border-radius:7px;padding:4px 7px;font-weight:600}
+#plotStage .pqvQuickMenuRow svg{flex:none;width:17px;height:17px;color:var(--pqv-q-blue)}
+#plotStage .pqvDemoMenuPage:not([hidden]){display:grid;gap:3px}
+#plotStage .pqvDemoMenuPage button{border-radius:7px;padding:0 8px}
+#plotStage .pqvDemoMenuPage button[aria-controls=pqvDemoOptions]::after{content:"";margin-inline-start:auto;width:5px;height:5px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+#plotStage .pqvViewportPanel.pqvExportMenu{width:268px;max-width:calc(100% - 18px);display:grid;gap:2px;padding:7px}
+#plotStage .pqvExportMenuTitle{font-size:.83em;color:#536781;font-weight:700;padding:2px 7px 3px}
+#plotStage .pqvExportMenuRow{display:flex;align-items:center;gap:3px;min-width:0}
+#plotStage .pqvExportMenu .pqvExportMenuMain{box-sizing:border-box;min-width:0;min-height:31px;flex:1;display:flex;align-items:center;gap:7px;text-align:left;border:0;background:transparent;border-radius:6px;padding:4px 6px;color:#243958;font:inherit;font-weight:600}
+#plotStage .pqvExportMenu .pqvExportMenuMain:hover:not(:disabled){background:#e8eff9}
+#plotStage .pqvExportMenuMain svg{flex:none;color:#395982;width:17px;height:17px}
+#plotStage .pqvViewportLegend{width:min(220px,calc(100% - 16px));padding:6px 10px}
+#plotStage .pqvViewportLegendList{display:grid;gap:0;list-style:none;margin:2px 0 0;padding:0}
+#plotStage .pqvViewportLegendList>li{margin:0;padding:0}
+#plotStage .pqvViewportLegendList button{display:grid;grid-template-columns:25px minmax(0,1fr);align-items:center;gap:9px;width:100%;min-height:36px;padding:0 4px;border:0;border-radius:6px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+#plotStage .pqvViewportLegendList button:not(:disabled):hover{background:var(--pqv-q-tint)}
+#plotStage .pqvViewportLegendList button:disabled{opacity:.5;cursor:not-allowed}
+#plotStage .pqvViewportLegendIcon{display:grid;place-items:center;width:24px;height:21px}
+#plotStage .pqvViewportLegendIcon svg{display:block;width:19px;height:19px}
+#plotQuickButtons svg.pqvPreciseGlyph :is(path,rect,circle),.pqvViewportLegendIcon svg.pqvPreciseGlyph :is(path,rect,circle){stroke-width:1.55}
+#plotQuickButtons svg.pqvPreciseGlyph [stroke=none],.pqvViewportLegendIcon svg.pqvPreciseGlyph [stroke=none]{stroke:none;fill:currentColor}
+@media(pointer:coarse){#plotQuickButtons button{width:44px;height:44px}#plotStage .pqvViewportPanel{--pqv-control:44px}}
+@media(pointer:coarse) and (hover:none){#plotStage .pqvCompactMenu .pqvQuickMenuRow,#plotStage .pqvExportMenu .pqvExportMenuMain{min-height:44px}}

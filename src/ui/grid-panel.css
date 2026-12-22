@@ -1,0 +1,69 @@
+/* SPDX-License-Identifier: MPL-2.0 — common Grid / Zero lines inspector. */
+#controlPanel .pqShellContent .grp.pqGridPanel{padding:6px;container-type:inline-size}
+#controlPanel .pqGridPanel>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqGridPanel>h4 .grpToggle,#controlPanel .pqGridPanel .subTitle .subToggle{display:none!important}
+#controlPanel .pqGridPanel>h4>.helpBtn{display:inline-grid;place-items:center;padding:0;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqGridPanel>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqGridPanel .pqGridTabs{display:flex;gap:2px;padding:2px;flex-wrap:nowrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px}
+#controlPanel .pqGridPanel .pqGridTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqGridPanel .pqGridTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqGridPanel>.grid[data-pqv-grid-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqGridPanel .pqvGridSection{display:flex;flex-direction:column;gap:6px;padding:10px 1px;min-width:0;box-sizing:border-box}
+#controlPanel .pqGridPanel .pqvGridSection:first-of-type{padding-top:3px}
+#controlPanel .pqGridPanel .pqvGridSection:not([hidden]):has(~ .pqvGridSection:not([hidden])){border-bottom:1px solid var(--line,#d6d7e9)}
+#controlPanel .pqGridPanel .pqvGridCaption{font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;margin:0;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqGridPanel .pqvGridBlock{display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--line,#d6d7e9);min-width:0}
+#controlPanel .pqGridPanel .pqvGridSubcaption{font-size:calc(var(--uiFontSize,14px)*.90);font-weight:650;line-height:1.35;margin:0;color:var(--pqv-ui-muted,#4d465b)}
+#controlPanel .pqGridPanel :is(.pqvGridSection,.pqvGridBlock)>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8.6em);align-items:center;gap:5px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqGridPanel :is(.pqvGridSection,.pqvGridBlock)>label:has(>input[type=checkbox]){display:flex;align-items:center;gap:5px;min-height:2.05em}
+#controlPanel .pqGridPanel label>input[type=checkbox]{width:auto;min-height:0;accent-color:var(--pqv-ui-accent,#7226dc);margin:0}
+#controlPanel .pqGridPanel :is(label>input:not([type=checkbox]),label>select){box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px;font-size:inherit}
+#controlPanel .pqGridPanel label.detailHidden{display:none!important}
+@container(max-width:235px){
+ #controlPanel .pqGridPanel .pqGridTabs>button{font-size:calc(var(--uiFontSize,14px)*.80);padding-inline:2px}
+ #controlPanel .pqGridPanel :is(.pqvGridSection,.pqvGridBlock)>label{grid-template-columns:minmax(0,1fr) minmax(0,7em)}
+}
+#controlPanel:not(.pqNavActive) .pqGridPanel .pqGridTabs{display:flex!important}
+#controlPanel .pqGridPanel .pqvGridSliderRow{display:grid;grid-template-columns:5em minmax(0,1fr) 4.3em;align-items:center;gap:6px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqGridPanel .pqvGridSliderLabel{display:contents!important}
+#controlPanel .pqGridPanel .pqvGridSliderCaption{grid-column:1;grid-row:1}
+#controlPanel .pqGridPanel .pqvGridSliderRow .pqvGridNumber{grid-column:3;grid-row:1;box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px;background:#fafaff;font-size:inherit}
+#controlPanel .pqGridPanel .pqvGridSliderRow .pqvGridRange{grid-column:2;grid-row:1;appearance:none;width:100%;min-width:0;padding:0;margin:0;height:2.05em;min-height:2.05em;border:0;background:transparent;cursor:pointer}
+#controlPanel .pqGridPanel .pqvGridSliderRow .pqvGridRange::-webkit-slider-runnable-track{height:.31em;border-radius:99px;background:linear-gradient(to right,var(--pqv-ui-accent,#7226dc) 0 var(--pqvGridFill,0%),#d8d7e5 var(--pqvGridFill,0%) 100%)}
+#controlPanel .pqGridPanel .pqvGridSliderRow .pqvGridRange::-webkit-slider-thumb{appearance:none;width:1.08em;height:1.08em;margin-top:-.385em;border:0;border-radius:50%;background:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqGridPanel .pqvGridSliderRow .pqvGridRange::-moz-range-track{height:.31em;border-radius:99px;background:#d8d7e5}
+#controlPanel .pqGridPanel .pqvGridSliderRow .pqvGridRange::-moz-range-progress{height:.31em;background:var(--pqv-ui-accent,#7226dc);border-radius:99px}
+#controlPanel .pqGridPanel .pqvGridSliderRow .pqvGridRange::-moz-range-thumb{width:1.08em;height:1.08em;border:0;border-radius:50%;background:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqGridPanel [hidden]{display:none!important}
+@media(pointer:coarse){
+ #controlPanel .pqGridPanel .pqGridTabs>button,#controlPanel .pqGridPanel label>input:not([type=checkbox]),#controlPanel .pqGridPanel label>select,#controlPanel .pqGridPanel .pqvGridSliderRow .pqvGridNumber,#controlPanel .pqGridPanel .pqvGridSliderRow .pqvGridRange{min-height:44px}
+}
+
+#controlPanel .pqGridPanel .pqvGridBlock:first-of-type{border-top:0;padding-top:0}
+#controlPanel .pqGridPanel .pqvGridTop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#controlPanel .pqGridPanel .pqvGridTop>label{display:flex;align-items:center;gap:6px;font-size:calc(var(--uiFontSize,14px)*.928571);min-height:2.05em;min-width:0}
+#controlPanel .pqGridPanel .pqvGridTop>label>input[type=color]{box-sizing:border-box;width:3em;height:2.05em;min-height:2.05em;padding:3px;border:1px solid #c9cce2;border-radius:6px;background:#fafaff}
+#controlPanel .pqGridPanel input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#controlPanel .pqGridPanel input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}
+#controlPanel .pqGridPanel .pqvGridPattern{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+#controlPanel .pqGridPanel .pqvGridPattern>label{display:grid;grid-template-columns:1fr;gap:3px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.9)}
+#controlPanel .pqGridPanel .pqvGridPattern>label>input{text-align:center;padding:3px 2px}
+#controlPanel .pqGridPanel .pqvGridBlock>label:has(>.pqGridPicker){display:block}
+#controlPanel .pqGridPanel .pqGridPicker{display:block;min-width:0;width:100%;margin-top:3px}
+#controlPanel .pqGridPanel .stylePickerBtn{width:100%;min-width:0;min-height:2.05em;height:auto;display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid #c9cce2;background:#fafaff;border-radius:6px;padding:3px 6px;color:var(--pqv-ui-ink,#19172c);font-size:calc(var(--uiFontSize,14px)*.9)}
+#controlPanel .pqGridPanel .pqGridStyleName{flex:1;text-align:left}
+#controlPanel .pqGridPanel .pqGridLinePreview{width:64px;min-width:36px;flex:0 1 64px;height:16px}
+#controlPanel .pqGridPanel .pqGridLineMenu{position:static;width:100%;min-width:0;max-height:240px;margin-top:4px;padding:4px;border:1px solid #c9cce2;background:#fafaff;box-shadow:none;border-radius:7px}
+#controlPanel .pqGridPanel .pqGridLineMenu button{width:100%;height:auto;min-height:2.05em;justify-content:space-between;padding:3px 5px;font-size:calc(var(--uiFontSize,14px)*.86);white-space:normal;gap:5px;border:0;background:transparent;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqGridPanel .pqGridLineMenu button.active{background:var(--pqv-ui-soft,#f3ebff);color:var(--pqv-ui-strong,#5b2f98);font-weight:650}
+#controlPanel .pqGridPanel .pqvGridNote{font-size:calc(var(--uiFontSize,14px)*.90);line-height:1.38;color:var(--pqv-ui-muted,#4d465b);margin:4px 0}
+#controlPanel .pqGridPanel .pqvGridSliderRow:has(.pqvSearchTarget){outline:1px solid var(--pqv-ui-accent,#7226dc);outline-offset:2px;border-radius:5px}
+#controlPanel .pqGridPanel [hidden]{display:none!important}
+@media(pointer:coarse){#controlPanel .pqGridPanel .stylePickerBtn,#controlPanel .pqGridPanel .pqGridLineMenu button,#controlPanel .pqGridPanel .pqvGridTop>label>input[type=color],#controlPanel .pqGridPanel .pqvGridPattern>label>input{min-height:44px}}
+#controlPanel .pqGridPanel .pqvGridBlock>label:has(>.pqGridPicker){display:grid;grid-template-columns:3.5em minmax(0,1fr);gap:5px;align-items:center}
+#controlPanel .pqGridPanel .pqGridPicker{margin-top:0}
+
+#controlPanel .pqGridPanel .pqGridPicker{display:contents}
+#controlPanel .pqGridPanel .pqGridStyleLabel{grid-column:1;grid-row:1;align-self:center}
+#controlPanel .pqGridPanel .pqGridPicker>.stylePickerBtn{grid-column:2;grid-row:1}
+#controlPanel .pqGridPanel .pqGridPicker>.pqGridLineMenu{grid-column:2;grid-row:2;margin-top:0}

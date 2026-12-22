@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: MPL-2.0 — common Axes inspector. */
+#controlPanel .pqShellContent .grp.pqAxesPanel{padding:6px;container-type:inline-size}
+#controlPanel .pqAxesPanel>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqAxesPanel>h4 .grpToggle,#controlPanel .pqAxesPanel .subTitle .subToggle{display:none!important}
+#controlPanel .pqAxesPanel>h4>.helpBtn{display:inline-grid;place-items:center;padding:0;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqAxesPanel>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqAxesPanel .pqAxesTabs{display:flex;gap:2px;padding:2px;flex-wrap:wrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px}
+#controlPanel .pqAxesPanel .pqAxesTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqAxesPanel .pqAxesTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqAxesPanel>.grid[data-pqv-axes-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqAxesPanel .pqvAxesSection{display:flex;flex-direction:column;gap:6px;padding:10px 1px;min-width:0;box-sizing:border-box}
+#controlPanel .pqAxesPanel .pqvAxesSection:first-of-type{padding-top:3px}
+#controlPanel .pqAxesPanel .pqvAxesSection:not([hidden]):has(~ .pqvAxesSection:not([hidden])){border-bottom:1px solid var(--line,#d6d7e9)}
+#controlPanel .pqAxesPanel .pqvAxesCaption{font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;margin:0;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqAxesPanel .pqvAxesBlock{display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--line,#d6d7e9);min-width:0}
+#controlPanel .pqAxesPanel .pqvAxesSubcaption{font-size:calc(var(--uiFontSize,14px)*.90);font-weight:650;line-height:1.35;margin:0;color:var(--pqv-ui-muted,#4d465b)}
+#controlPanel .pqAxesPanel :is(.pqvAxesSection,.pqvAxesBlock)>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8.6em);align-items:center;gap:5px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqAxesPanel :is(.pqvAxesSection,.pqvAxesBlock)>label:has(>input[type=checkbox]){display:flex;align-items:center;gap:5px;min-height:2.05em}
+#controlPanel .pqAxesPanel label>input[type=checkbox]{width:auto;min-height:0;accent-color:var(--pqv-ui-accent,#7226dc);margin:0}
+#controlPanel .pqAxesPanel :is(label>input:not([type=checkbox]),label>select){box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px;font-size:inherit}
+#controlPanel .pqAxesPanel .pqvAxesPair{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.12fr));gap:5px;align-items:center;font-size:calc(var(--uiFontSize,14px)*.928571);min-width:0}
+#controlPanel .pqAxesPanel .pqvAxesPair>label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px;min-width:0;font-size:inherit}
+#controlPanel .pqAxesPanel .pqvAxesPair>label.detailHidden{display:none!important}
+#controlPanel .pqAxesPanel #resetFigureSize{align-self:stretch;min-height:2.05em;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqAxesPanel .pqvAxesNote,#controlPanel .pqAxesPanel .pqvAxesLogInfo{font-size:calc(var(--uiFontSize,14px)*.90);line-height:1.38;color:var(--pqv-ui-muted,#4d465b);margin:0;overflow-wrap:anywhere}
+#controlPanel .pqAxesPanel .pqvAxesLogInfo:not(:empty){display:block;padding:6px 5px;margin:0 0 5px;background:var(--pqv-ui-soft,#f3ebff);border-radius:6px}
+#controlPanel .pqAxesPanel .pqvAxesLogInfo:empty,#controlPanel .pqAxesPanel [hidden]{display:none!important}
+#controlPanel .pqAxesPanel label.detailHidden{display:none!important}
+@container(max-width:235px){
+ #controlPanel .pqAxesPanel .pqAxesTabs>button{font-size:calc(var(--uiFontSize,14px)*.80);padding-inline:2px}
+ #controlPanel .pqAxesPanel :is(.pqvAxesSection,.pqvAxesBlock)>label{grid-template-columns:minmax(0,1fr) minmax(0,7em)}
+ #controlPanel .pqAxesPanel .pqvAxesPair{grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,1fr))}
+}
+@media(pointer:coarse){
+ #controlPanel .pqAxesPanel .pqAxesTabs>button,#controlPanel .pqAxesPanel label>input:not([type=checkbox]),#controlPanel .pqAxesPanel label>select,#controlPanel .pqAxesPanel #resetFigureSize{min-height:44px}
+}
+#controlPanel:not(.pqNavActive) .pqAxesPanel .pqAxesTabs{display:flex!important}
+#controlPanel .pqAxesPanel .pqvAxesBlock>label:has(>input[type=text]){grid-template-columns:3.5em minmax(0,1fr)}
+#controlPanel .pqAxesPanel .pqvAxesPairTitle{white-space:nowrap}
+#controlPanel .pqAxesPanel .pqvAxesPair{grid-template-columns:3.8em repeat(2,minmax(0,1fr))}
+@container(max-width:235px){#controlPanel .pqAxesPanel .pqvAxesPair{grid-template-columns:3.8em repeat(2,minmax(0,1fr))}}

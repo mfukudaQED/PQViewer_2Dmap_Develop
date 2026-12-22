@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: MPL-2.0 — shared Contour inspector. */
+#controlPanel .pqShellContent .grp.pqContourPanel{padding:6px;container-type:inline-size}
+#controlPanel .pqShellContent .pqContourPanel>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqContourPanel>h4 .grpToggle,#controlPanel .pqContourPanel .subTitle .subToggle{display:none!important}
+#controlPanel .pqContourPanel>h4>.helpBtn{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqContourPanel .pqContourTabs{display:flex;gap:2px;padding:2px;flex-wrap:nowrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px;overflow:auto;scrollbar-width:thin}
+#controlPanel .pqContourPanel .pqContourTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqContourPanel .pqContourTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqContourPanel>.grid[data-pqv-contour-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqContourPanel .pqvContourSection{display:flex;flex-direction:column;gap:6px;padding-inline:1px;min-width:0;box-sizing:border-box}
+#controlPanel .pqContourPanel .pqvContourSection[hidden],#controlPanel .pqContourPanel [hidden]{display:none!important}
+#controlPanel .pqContourPanel .pqvContourCaption:not(.pqFramedMajorTitle){font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;margin:0;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqContourPanel button:disabled{opacity:.5;cursor:not-allowed}
+#controlPanel:not(.pqNavActive) .pqContourPanel .pqContourTabs{display:flex!important}
+#controlPanel .pqContourPanel>h4>.helpBtn{display:inline-grid;place-items:center;padding:0}
+#controlPanel .pqContourPanel>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqContourPanel .pqvContourSection[hidden],#controlPanel .pqContourPanel [hidden]{display:none!important}
+#controlPanel .pqContourPanel .pqvContourNote{font-size:calc(var(--uiFontSize,14px)*.90);line-height:1.38;color:var(--pqv-ui-muted,#4d465b);margin:0}
+#controlPanel .pqContourPanel .pqvContourSection[hidden],#controlPanel .pqContourPanel [hidden]{display:none!important}
+#controlPanel .pqContourPanel .pqvContourSection[hidden],#controlPanel .pqContourPanel [hidden]{display:none!important}
+#controlPanel .pqContourPanel .pqvContourSection>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11em);align-items:center;gap:5px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqContourPanel :is(.pqvContourSection>label,.pqvContourSliderLabel,.pqvContourPattern>label)>input:not([type=checkbox]):not([type=color]){box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:3px 5px}
+#controlPanel .pqContourPanel .pqvContourSection>label:has(>input[type=checkbox]){display:flex;align-items:center;gap:5px;min-height:2.05em}
+#controlPanel .pqContourPanel label>input[type=checkbox]{width:auto;min-height:0;accent-color:var(--pqv-ui-accent,#7226dc);margin:0}
+#controlPanel .pqContourPanel .pqvContourSection>label:has(>input[type=color]){display:flex;justify-content:flex-start;gap:9px;align-items:center;min-height:2.05em}
+#controlPanel .pqContourPanel input[type=color]{box-sizing:border-box;width:3em;min-height:2.05em;height:2.05em;padding:3px;border:1px solid #c9cce2;border-radius:6px;background:#fafaff}
+#controlPanel .pqContourPanel input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+#controlPanel .pqContourPanel input[type=color]::-webkit-color-swatch{border:0;border-radius:3px}
+#controlPanel .pqContourPanel .pqvContourSliderRow{display:grid;grid-template-columns:5.3em minmax(0,1fr) 4em;align-items:center;gap:6px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqContourPanel .pqvContourSliderLabel{display:contents!important}
+#controlPanel .pqContourPanel .pqvContourSliderCaption{grid-column:1;grid-row:1}
+#controlPanel .pqContourPanel .pqvContourSliderLabel>input{grid-column:3;grid-row:1;text-align:center;font-variant-numeric:tabular-nums}
+#controlPanel .pqContourPanel .pqvContourRange{grid-column:2;grid-row:1;width:100%;min-width:0;height:2.05em;margin:0;padding:0;border:0;border-radius:5px;appearance:none;-webkit-appearance:none;background:transparent;box-shadow:none;cursor:pointer;touch-action:pan-y;--pqvContourFill:0%;--pqvContourAccent:var(--pqv-ui-accent,#7226dc);--pqvContourTrack:var(--pqv-ui-line,#ded4e9)}
+#controlPanel .pqContourPanel .pqvContourRange::-webkit-slider-runnable-track{height:.28em;border-radius:3px;background:linear-gradient(to right,var(--pqvContourAccent) var(--pqvContourFill),var(--pqvContourTrack) var(--pqvContourFill))}
+#controlPanel .pqContourPanel .pqvContourRange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;margin-top:-.36em;width:1em;height:1em;border-radius:50%;background:var(--pqvContourAccent);border:0}
+#controlPanel .pqContourPanel .pqvContourRange::-moz-range-track{height:.28em;border-radius:3px;background:var(--pqvContourTrack)}
+#controlPanel .pqContourPanel .pqvContourRange::-moz-range-progress{height:.28em;border-radius:3px;background:var(--pqvContourAccent)}
+#controlPanel .pqContourPanel .pqvContourRange::-moz-range-thumb{width:1em;height:1em;border-radius:50%;background:var(--pqvContourAccent);border:0}
+#controlPanel .pqContourPanel .pqvContourRange:focus-visible{outline:2px solid var(--pqvContourAccent);outline-offset:2px}
+#controlPanel .pqContourPanel .pqvContourPattern{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+#controlPanel .pqContourPanel .pqvContourPattern>label{display:grid;grid-template-columns:1fr;gap:3px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.9)}
+#controlPanel .pqContourPanel .pqvContourPattern>label>input{text-align:center;padding:3px 2px}
+#controlPanel .pqContourPanel .pqvContourSection>label:has(>#contourLineStyle){grid-template-columns:minmax(0,1fr)}
+#controlPanel .pqContourPanel .stylePicker{display:block;min-width:0;width:100%}
+#controlPanel .pqContourPanel .stylePickerBtn{width:100%;min-width:0;min-height:2.05em;height:auto;display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid #c9cce2;background:#fafaff;border-radius:6px;padding:3px 6px;color:var(--pqv-ui-ink,#19172c);font-size:calc(var(--uiFontSize,14px)*.9)}
+#controlPanel .pqContourPanel .stylePickerBtn::before{content:attr(title);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#controlPanel .pqContourPanel .stylePickerBtn .contourLinePreview{min-width:36px;width:54px;flex:0 1 54px}
+#controlPanel .pqContourPanel .contourLineMenu{position:static;width:100%;min-width:0;max-height:240px;margin-top:4px;padding:4px;border:1px solid #c9cce2;background:#fafaff;box-shadow:none;border-radius:7px}
+#controlPanel .pqContourPanel .contourLineMenu button{width:100%;height:auto;min-height:2.05em;justify-content:space-between;padding:3px 5px;font-size:calc(var(--uiFontSize,14px)*.86);white-space:normal;gap:5px;border:0;background:transparent;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqContourPanel .contourLineMenu button .contourLinePreview{width:42px;min-width:24px;flex:0 1 42px}
+#controlPanel .pqContourPanel .contourLineMenu button.active{background:var(--pqv-ui-soft,#f3ebff);color:var(--pqv-ui-strong,#5b2f98);font-weight:650}
+#controlPanel .pqContourPanel .pqvContourSection[hidden],#controlPanel .pqContourPanel [hidden]{display:none!important}
+@container(max-width:235px){#controlPanel .pqContourPanel .pqvContourSection>label{grid-template-columns:minmax(0,1fr) minmax(0,9em)}#controlPanel .pqContourPanel .pqvContourSection>label:has(>#contourLineStyle){grid-template-columns:minmax(0,1fr)}}
+@media(pointer:coarse){#controlPanel .pqContourPanel .pqContourTabs>button,#controlPanel .pqContourPanel .stylePickerBtn,#controlPanel .pqContourPanel .contourLineMenu button,#controlPanel .pqContourPanel .pqvContourSection>label>input:not([type=checkbox]),#controlPanel .pqContourPanel .pqvContourSliderLabel>input,#controlPanel .pqContourPanel .pqvContourPattern input{min-height:44px}}
+
+@media(pointer:coarse){#controlPanel .pqContourPanel .pqvContourRange{min-height:44px}}
+#controlPanel .pqContourPanel .pqvContourSliderRow:has(.pqvSearchTarget){outline:1px solid var(--pqv-ui-accent,#7226dc);outline-offset:2px;border-radius:5px}

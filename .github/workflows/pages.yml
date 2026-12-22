@@ -1,4 +1,4 @@
-name: Deploy PQViewer 2Dmap
+name: Deploy PQViewer 2Dmap Develop
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'mfukudaQED/PQViewer_2Dmap_Develop' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

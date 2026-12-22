@@ -75,7 +75,7 @@ function barTickWidth(scale,p,glyph){
   w=Math.max(w,typeof document==="undefined"?size*mathLabel(label).length*.65:richParts(label,font,size,p.mathScale,p.axisColor).w);}
  return Math.ceil(w);
 }
-export function layout(bounds,w,h,aspect,view={zoom:1,x:0,y:0},p=null,glyphScale=null,geo=null,mapScale=null){
+export function layout(bounds,w,h,aspect,view={zoom:1,x:0,y:0},p=null,glyphScale=null,geo=null,mapScale=null,quantity=""){
  if(w<220||h<180)throw Error("Plot area too small");
  const margin={l:64,r:95,t:22,b:52};
  if(p){
@@ -85,7 +85,7 @@ export function layout(bounds,w,h,aspect,view={zoom:1,x:0,y:0},p=null,glyphScale
   const axisL=axes?Math.max(12,(p.yTickShow?Math.ceil(p.tickSize*4.6)+yOut+8:0)+(p.yLabelShow?p.axisSize+12:0)):12;
   const axisB=axes?Math.max(12,(p.xTickShow?p.tickSize+xOut+8:0)+(p.xLabelShow?p.axisSize+10:0)):12;
   const mapSpace=p.showMapBar?p.barWidth+outward(p.barTickDirection,p.barTickLength)+barTickWidth(mapScale,p,false)+19+(p.barLabelShow?p.barLabelSize+12:0)+Math.max(0,(p.barSide==="left"?-1:1)*(p.barDX+p.barLabelDX)):0;
-  const glyphSpace=p.showGlyphBar&&glyphScale?p.glyphBarWidth+outward(p.glyphBarTickDirection,p.glyphBarTickLength)+barTickWidth(glyphScale,p,true)+19:0;
+  const glyphSpace=p.showGlyphBar&&glyphScale?p.glyphBarWidth+outward(p.glyphBarTickDirection,p.glyphBarTickLength)+barTickWidth(glyphScale,p,true)+19+(p.glyphLabelShow?p.glyphBarLabelSize+12:0):0;
   const sideSpace=side=>Math.max(0,p.barSide===side?mapSpace:0,p.glyphBarSide===side?glyphSpace:0);
   margin.l=axisL+sideSpace("left")+p.marginLeft;
   margin.r=Math.max(12,sideSpace("right"))+(axes&&p.yTickShow&&p.rightTicks?yOut:0)+p.marginRight;
@@ -93,22 +93,29 @@ export function layout(bounds,w,h,aspect,view={zoom:1,x:0,y:0},p=null,glyphScale
   margin.b=axisB+p.marginBottom+(p.showMapBar?Math.max(0,p.barDY):0);
   if(geo)bounds=resolveAxisBounds(geo,p);else if(p.axisRange==="fixed")bounds=[p.xMin,p.xMax,p.yMin,p.yMax];
  }
- let aw=w-margin.l-margin.r,ah=h-margin.t-margin.b;
- if(p?.plotAspect>0){const oldW=aw,oldH=ah;aw=Math.min(aw,ah*p.plotAspect);ah=Math.min(ah,oldW/p.plotAspect);margin.l+=(oldW-aw)/2;margin.t+=(oldH-ah)/2;}
- if(aw<40||ah<40)throw Error("Plot area too small for presentation margins");
+ const fitRect=()=>{
+  let aw=w-margin.l-margin.r,ah=h-margin.t-margin.b,x=margin.l,y=margin.t;
+  if(p?.plotAspect>0){const oldW=aw,oldH=ah;aw=Math.min(aw,ah*p.plotAspect);ah=Math.min(ah,oldW/p.plotAspect);x+=(oldW-aw)/2;y+=(oldH-ah)/2;}
+  if(aw<40||ah<40)throw Error("Plot area too small for presentation margins");
+  return {x,y,w:aw,h:ah};
+ };
+ let rect=fitRect(),barTitles=p&&mapScale&&glyphScale&&p.showGlyphBar&&p.glyphLabelShow?colorbarTitlePlacement(rect,mapScale,glyphScale,p,quantity,h):null;
+ // A compact figure may need a second title lane; reserve it before scaling the plot.
+ if(barTitles?.lane>0){margin[p.glyphBarSide==="left"?"l":"r"]+=barTitles.lane;rect=fitRect();barTitles=colorbarTitlePlacement(rect,mapScale,glyphScale,p,quantity,h,barTitles.lane);}
+ const aw=rect.w,ah=rect.h; margin.l=rect.x;margin.t=rect.y;
  const maps=[axisMap(p,"x"),axisMap(p,"y")],nonlinear=maps.some(a=>a.log);
  const [xmin,xmax,ymin,ymax]=bounds.map((v,i)=>maps[i>>1].forward(v));
  const cx=(nonlinear?xmin+(xmax-xmin)/2:(xmin+xmax)/2)+view.x,cy=(nonlinear?ymin+(ymax-ymin)/2:(ymin+ymax)/2)+view.y;
  let sx=aw/(xmax-xmin),sy=ah/(ymax-ymin);if(aspect==="physical"&&!nonlinear)sx=sy=Math.min(sx,sy);
  sx*=view.zoom*(view.zoomX??1);sy*=view.zoom*(view.zoomY??1);
  if(![sx,sy,cx,cy].every(Number.isFinite)||!(sx>0&&sy>0))throw Error("Unrepresentable axis transform");
- const rect={x:margin.l,y:margin.t,w:aw,h:ah},mx=rect.x+aw/2,my=rect.y+ah/2;
+ const mx=rect.x+aw/2,my=rect.y+ah/2;
  const axisInverse=(x,y)=>[cx+(x-mx)/sx,cy-(y-my)/sy],inverse=(x,y)=>axisInverse(x,y).map((v,i)=>maps[i].inverse(v));
  const world=(x,y)=>[mx+(maps[0].forward(x)-cx)*sx,my-(maps[1].forward(y)-cy)*sy];
  const domain=(x,y)=>Number.isFinite(x)&&Number.isFinite(y)&&(!maps[0].log||x>0)&&(!maps[1].log||y>0);
  const [loX,hiY]=inverse(rect.x,rect.y),[hiX,loY]=inverse(rect.x+aw,rect.y+ah),visibleBounds=[loX,hiX,loY,hiY];
  if(!domain(loX,loY)||!domain(hiX,hiY)||!(hiX>loX&&hiY>loY))throw Error("Visible range exceeds numerical coordinate limits");
- return {rect,presentation:p,margin,world,inverse,axisInverse,domain,nonlinear,maps,visibleBounds,bounds,scales:[sx,sy],
+ return {rect,presentation:p,margin,barTitles,world,inverse,axisInverse,domain,nonlinear,maps,visibleBounds,bounds,scales:[sx,sy],
   screenDirection:(x,y,d)=>{const pos=[x,y],logs=d.map((v,i)=>v===0?-Infinity:Math.log(Math.abs(v))+Math.log(i?sy:sx)-(maps[i].log?Math.log(pos[i])+Math.log(maps[i].ln):0)),m=Math.max(...logs);
    if(!Number.isFinite(m))return [0,0];const a=d.map((v,i)=>Math.sign(v)*(i?-1:1)*Math.exp(logs[i]-m)),n=Math.hypot(...a);return n?a.map(v=>v/n):[0,0];}
  };
@@ -149,7 +156,11 @@ function barLayout(r,scale,glyphScale,p=null,margin=null){
  const entries=[...(p.showMapBar&&scale.resolvedMin!==null?[{scale,title:"Map",glyph:false}]:[]),...(p.showGlyphBar&&glyphScale&&glyphScale.resolvedMin!==null?[{scale:glyphScale,title:"Glyph",glyph:true}]:[])];
  return entries.map(e=>{
   const side=e.glyph?p.glyphBarSide:p.barSide,peers=entries.filter(b=>(b.glyph?p.glyphBarSide:p.barSide)===side),i=peers.indexOf(e);
-  const gap=peers.length>1?Math.max(30,p.glyphLabelShow?p.glyphBarLabelSize+18:18)+Math.max(0,p.barDY):0,available=(r.h-gap)/peers.length;
+  const legacyGap=Math.max(30,p.glyphLabelShow?p.glyphBarLabelSize+18:18)+Math.max(0,p.barDY);
+  // Rotated titles need no horizontal heading gap. Keep the previous spacing when
+  // it fits and reclaim only the amount needed by a narrow plot.
+  const minGap=Math.max(p.barSize,p.glyphBarSize)+4+Math.max(0,p.barDY);
+  const gap=peers.length>1?Math.min(legacyGap,Math.max(minGap,r.h-40)):0,available=(r.h-gap)/peers.length;
   if(available<20)throw Error("Plot area too small for colorbars");
   const width=e.glyph?p.glyphBarWidth:p.barWidth,h=available*(e.glyph?p.glyphBarLength:p.barLength);
   const rightOut=p.showAxes&&p.yTickShow&&p.rightTicks&&p.yTickDirection!=="in"?Math.max(p.yTickLength,hasMinor(p,"y")?p.yMinorLength:0):0;
@@ -158,6 +169,35 @@ function barLayout(r,scale,glyphScale,p=null,margin=null){
  });
 }
 
+// Resolve the same titles for window, PNG and vector PDF output. Only label layout changes.
+function colorbarTitle(p,bar,quantity){
+ return (bar.glyph?p.glyphLabel:p.mapLabel)||(bar.glyph?(bar.scale.quantityLabel||bar.title):quantity)+(bar.scale.unit==="unknown"?"":" ("+bar.scale.unit+")");
+}
+function colorbarTitlePlacement(r,scale,glyphScale,p,quantity,canvasH,forceLane=0){
+ const bars=barLayout(r,scale,glyphScale,p),map=bars.find(b=>!b.glyph),glyph=bars.find(b=>b.glyph);
+ if(!glyph||!p.glyphLabelShow)return null;
+ const measure=b=>{
+  const size=b.glyph?p.glyphBarLabelSize:p.barLabelSize,font=b.glyph?p.glyphBarLabelFont:p.barLabelFont,title=colorbarTitle(p,b,quantity);
+  return typeof document==="undefined"?size*mathLabel(title).length*.65:richParts(title,font,size,p.mathScale,p.axisColor).w;
+ };
+ const pad=5,gw=measure(glyph),clamp=(y,len)=>len+2*pad<=canvasH?Math.max(pad+len/2,Math.min(canvasH-pad-len/2,y)):canvasH/2;
+ let gy=clamp(glyph.y+glyph.h/2,gw),my=map?map.y+map.h/2+p.barLabelDY:0,lane=forceLane;
+ if(map&&p.barLabelShow&&map.side===glyph.side){
+  const mw=measure(map);
+  if(p.barLabelDY===0)my=clamp(my,mw);
+  const after=my+mw/2+2*pad+gw/2;
+  if(!lane&&gy<after&&gy+gw/2>my-mw/2-pad){
+   if(after+gw/2+pad<=canvasH)gy=after;
+   else{
+    const sign=map.side==="left"?-1:1,out=(dir,len)=>dir==="in"?0:len;
+    const mapExtra=map.width+out(p.barTickDirection,p.barTickLength)+barTickWidth(scale,p,false)+.4*p.barLabelSize+sign*(p.barDX+p.barLabelDX);
+    const glyphExtra=glyph.width+out(p.glyphBarTickDirection,p.glyphBarTickLength)+barTickWidth(glyphScale,p,true)+.4*p.glyphBarLabelSize;
+    lane=Math.max(0,mapExtra-glyphExtra+(p.barLabelSize+p.glyphBarLabelSize)/2+2*pad);
+   }
+  }
+ }
+ return {glyphY:gy,mapY:my,lane};
+}
 // Physical clipping, followed by a bounded-error projection of each contour segment.
 export function projectSegment(L,a,b,tolerance=.5){
  if(!L.nonlinear)return [L.world(...a),L.world(...b)];
@@ -449,11 +489,11 @@ function axes(svg,L,d,scale,w,h,glyphScale=null){
    if(frame>0)add("rect",{x,y,width,height:h,stroke:fg,"stroke-width":frame,fill:"none"});
    let tickWidth=0;
    for(let k=0;k<count;k++){const py=y+h*k/(count-1),v=scaleValue(1-k/(count-1),s),label=numberLabel(v,mode,digits);tick(edge,py,normal,0,dir,len);tickWidth=Math.max(tickWidth,richParts(label,font,fs,p.mathScale,fg).w);text(edge-normal*(outward(dir,len)+5),py+fs*.35,label,font,fs,{"text-anchor":left?"end":"start"});}
-   const label=(glyph?p.glyphLabel:p.mapLabel)||(glyph?(s.quantityLabel||title):d.quantity)+(s.unit==="unknown"?"":" ("+s.unit+")");
-   if(glyph&&p.glyphLabelShow)text(x+width/2,y-8,label,p.glyphBarLabelFont,p.glyphBarLabelSize,{"text-anchor":"middle"});
-   if(!glyph&&p.barLabelShow){
-    const lx=edge-normal*(outward(dir,len)+tickWidth+10)+(left?-0.4:0.4)*p.barLabelSize+p.barLabelDX,ly=y+h/2+p.barLabelDY;
-    text(lx,ly,label,p.barLabelFont,p.barLabelSize,{"text-anchor":"middle",transform:"rotate("+(left?-90:90)+" "+lx+" "+ly+")"});
+   const label=colorbarTitle(p,bar,d.quantity);
+   if(glyph?p.glyphLabelShow:p.barLabelShow){
+    const labelSize=glyph?p.glyphBarLabelSize:p.barLabelSize,labelFont=glyph?p.glyphBarLabelFont:p.barLabelFont;
+    const lx=edge-normal*(outward(dir,len)+tickWidth+10)+(left?-0.4:0.4)*labelSize+(glyph?(left?-1:1)*(L.barTitles?.lane||0):p.barLabelDX),ly=glyph?(L.barTitles?.glyphY??y+h/2):(L.barTitles?.mapY??y+h/2+p.barLabelDY);
+    text(lx,ly,label,labelFont,labelSize,{"text-anchor":"middle",transform:"rotate("+(left?-90:90)+" "+lx+" "+ly+")"});
    }
   }
   if(scale.resolvedMin===null)text(r.x+r.w/2,r.y+r.h/2,"No valid samples",p.tickFont,p.tickSize,{"text-anchor":"middle"});
@@ -461,7 +501,7 @@ function axes(svg,L,d,scale,w,h,glyphScale=null){
 
 // Reuse the renderer's exact geometry, tick and bar checks before a command commits.
 export function validatePlotLayout(descriptor,spec,w,h){
- const L=layout(axisGeometry(descriptor).bounds,w,h,spec.aspect,spec.view,spec.presentation,spec.glyphs?.colorScale,axisGeometry(descriptor),spec.colorScale),r=L.rect,p=spec.presentation;
+ const L=layout(axisGeometry(descriptor).bounds,w,h,spec.aspect,spec.view,spec.presentation,spec.glyphs?.colorScale,axisGeometry(descriptor),spec.colorScale,descriptor.quantity),r=L.rect,p=spec.presentation;
  const bars=barLayout(r,spec.colorScale,spec.glyphs?.colorScale,p,L.margin);
  if(bars.some(b=>!Number.isFinite(b.h)||b.h<1))throw Error("Plot area too small for colorbars");
  if(p){const [loX,hiX,loY,hiY]=L.visibleBounds;if(p.showAxes&&p.xTickShow||p.xGridShow)axisTicks(loX,hiX,p,"x");if(p.showAxes&&p.yTickShow||p.yGridShow)axisTicks(loY,hiY,p,"y");}
@@ -508,7 +548,7 @@ export class SpatialPlot2DBackend {
   if(w<220||h<180){this.completedRevision=null;return false;}
   const started=performance.now();let rasterMs=0,overlayMs=0,axesMs=0;
   const ratio=Math.min(window.devicePixelRatio||1,2,Math.sqrt(MAX_PIXELS/(w*h)));
-  const W=Math.max(1,Math.floor(w*ratio)),H=Math.max(1,Math.floor(h*ratio)),L=layout(this.geo.bounds,w,h,this.spec.aspect,this.spec.view,this.spec.presentation,this.spec.glyphs?.colorScale,this.geo,this.spec.colorScale);
+  const W=Math.max(1,Math.floor(w*ratio)),H=Math.max(1,Math.floor(h*ratio)),L=layout(this.geo.bounds,w,h,this.spec.aspect,this.spec.view,this.spec.presentation,this.spec.glyphs?.colorScale,this.geo,this.spec.colorScale,this.data.descriptor.quantity);
   const sizeKey=JSON.stringify([w,h,W,H,this.spec.aspect,this.spec.view,L.rect,L.maps.map(a=>[a.log,a.base]),L.bounds,this.spec.presentation?.axisRange==="fixed"?[this.spec.presentation.xMin,this.spec.presentation.xMax,this.spec.presentation.yMin,this.spec.presentation.yMax]:null]),resized=this.raster.width!==W||this.raster.height!==H;
   if(resized){resizeCanvas(this.raster,W,H);resizeCanvas(this.lines,W,H);}
   const scale=this.spec.colorScale,levels=contourLevels(scale,this.spec.contours.count,this.spec.contours.manual);
@@ -545,7 +585,7 @@ export class SpatialPlot2DBackend {
   const revision=options.revision??this.revision;this.flush(revision);
   const w=options.width??this.target.clientWidth,h=options.height??this.target.clientHeight;
   if(!Number.isInteger(w)||!Number.isInteger(h)||w<220||h<180||w*h>MAX_EXPORT_PIXELS)throw Error("Invalid export dimensions");
-  const spec=structuredClone(this.spec),data=this.data,g=this.geo,L=layout(g.bounds,w,h,spec.aspect,spec.view,spec.presentation,spec.glyphs?.colorScale,g,spec.colorScale),layer=makeCanvas(),svg=el("svg");
+  const spec=structuredClone(this.spec),data=this.data,g=this.geo,L=layout(g.bounds,w,h,spec.aspect,spec.view,spec.presentation,spec.glyphs?.colorScale,g,spec.colorScale,data.descriptor.quantity),layer=makeCanvas(),svg=el("svg");
   resizeCanvas(layer,w,h);raster(layer,L,g,data.arrays,spec.colorScale,1,spec.glyphs?.colorScale,spec.showMap!==false);
   axes(svg,L,data.descriptor,spec.colorScale,w,h,spec.glyphs?.colorScale);decorate(svg,L,spec,-2);svgOverlay(svg,L,this.segments||[],spec,data.descriptor);
   return {raster:layer,svg,width:w,height:h};
@@ -554,7 +594,7 @@ export class SpatialPlot2DBackend {
   if(format!=="png")throw Error("Only PNG is implemented");if(this.data?.descriptor.source?.quality==="preview")throw Error("Wait for full slice before export");const revision=options.revision??this.revision;this.flush(revision);
   const w=options.width??this.target.clientWidth,h=options.height??this.target.clientHeight;
   if(!Number.isInteger(w)||!Number.isInteger(h)||w<220||h<180||w*h>MAX_EXPORT_PIXELS)throw Error("Export dimensions outside 8,000,000 pixel budget");
-  const spec=structuredClone(this.spec),data=this.data,g=this.geo,L=layout(g.bounds,w,h,spec.aspect,spec.view,spec.presentation,spec.glyphs?.colorScale,g,spec.colorScale),out=makeCanvas(),layer=makeCanvas(),overlay=makeCanvas(),svg=el("svg");
+  const spec=structuredClone(this.spec),data=this.data,g=this.geo,L=layout(g.bounds,w,h,spec.aspect,spec.view,spec.presentation,spec.glyphs?.colorScale,g,spec.colorScale,data.descriptor.quantity),out=makeCanvas(),layer=makeCanvas(),overlay=makeCanvas(),svg=el("svg");
   for(const c of [out,layer,overlay])resizeCanvas(c,w,h);
   raster(layer,L,g,data.arrays,spec.colorScale,1,spec.glyphs?.colorScale,spec.showMap!==false);drawLines(overlay,L,this.segments||[],spec,1,data.descriptor);axes(svg,L,data.descriptor,spec.colorScale,w,h,spec.glyphs?.colorScale);decorate(svg,L,spec,-2);
   const ctx=out.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.drawImage(layer,0,0);ctx.drawImage(overlay,0,0);

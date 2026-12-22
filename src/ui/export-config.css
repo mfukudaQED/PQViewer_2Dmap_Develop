@@ -1,0 +1,44 @@
+/* SPDX-License-Identifier: MPL-2.0 — shared Export/Config inspector. */
+#controlPanel .pqShellContent .grp.pqExportConfig{padding:6px;container-type:inline-size}
+#controlPanel .pqShellContent .pqExportConfig>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqExportConfig>h4 .grpToggle,#controlPanel .pqExportConfig .subTitle .subToggle{display:none!important}
+#controlPanel .pqExportConfig>h4>.helpBtn{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqExportConfig .pqExportTabs{display:flex;gap:2px;padding:2px;flex-wrap:nowrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px;overflow:auto;scrollbar-width:thin}
+#controlPanel .pqExportConfig .pqExportTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqExportConfig .pqExportTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqExportConfig>.grid[data-pqv-export-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqExportConfig .pqvExportSection{display:flex;flex-direction:column;gap:6px;padding-inline:1px;min-width:0;box-sizing:border-box}
+#controlPanel .pqExportConfig .pqvExportSection[hidden],#controlPanel .pqExportConfig [hidden]{display:none!important}
+#controlPanel .pqExportConfig .pqvExportCaption:not(.pqFramedMajorTitle){font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;margin:0;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqExportConfig .pqvExportActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+#controlPanel .pqExportConfig .pqvExportPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
+#controlPanel .pqExportConfig .pqvExportPair>label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px;align-items:center;min-width:0;white-space:nowrap}
+#controlPanel .pqExportConfig .pqvExportPair input{min-width:0;width:100%;box-sizing:border-box;text-align:center;font-variant-numeric:tabular-nums;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;min-height:2.05em}
+#controlPanel .pqExportConfig .pqvExportActions>button,#controlPanel .pqExportConfig .pqvExportPrimary{min-height:2.05em;box-sizing:border-box;border-radius:7px;font-weight:650;line-height:1.25;padding:4px 7px;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqExportConfig button:disabled{opacity:.5;cursor:not-allowed}
+#controlPanel:not(.pqNavActive) .pqExportConfig .pqExportTabs{display:flex!important}
+#controlPanel .pqExportConfig>h4>.helpBtn{display:inline-grid;place-items:center;padding:0}
+#controlPanel .pqExportConfig>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqExportConfig .pqvExportSection>label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;min-width:0}
+#controlPanel .pqExportConfig .pqvExportSection>label>select{min-width:0;width:100%;max-width:100%;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px}
+#controlPanel .pqExportConfig .pqvExportActions>button{flex:1 1 auto;white-space:nowrap}
+#controlPanel .pqExportConfig .pqvExportPair>label{font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqExportConfig .pqvExportSection[hidden],#controlPanel .pqExportConfig [hidden]{display:none!important}
+@container(max-width:235px){#controlPanel .pqExportConfig .pqvExportPair>label{font-size:calc(var(--uiFontSize,14px)*.86);gap:3px}}
+#controlPanel .pqExportConfig .pqvExportPair>label{grid-template-columns:4.35em minmax(0,1fr)}
+@media(pointer:coarse){#controlPanel .pqExportConfig .pqvExportPair input{min-height:44px}}
+#controlPanel .pqExportConfig .pqvExportSection>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8em);align-items:center;gap:5px;min-width:0}
+#controlPanel .pqExportConfig .pqvExportSection>label>input{box-sizing:border-box;width:100%;min-width:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;padding:4px 6px;text-align:center}
+#controlPanel .pqExportConfig .pqvExportNote{font-size:calc(var(--uiFontSize,14px)*.90);line-height:1.38;color:var(--pqv-ui-muted,#4d465b);margin:0}
+#controlPanel .pqExportConfig .pqvExportPrimary{background:var(--pqv-ui-soft,#f3ebff)!important;color:var(--pqv-ui-strong,#5b2f98)!important;border-color:var(--pqv-ui-line,#dacaed)!important}
+#controlPanel .pqExportConfig .pqvExportActions>button{flex:1 1 0;white-space:nowrap;min-width:0}
+#controlPanel .pqExportConfig .pqvExportPair>label{font-size:calc(var(--uiFontSize,14px)*.928571);grid-template-columns:auto minmax(0,1fr);gap:4px}
+#controlPanel .pqExportConfig .pqvExportSection[hidden],#controlPanel .pqExportConfig [hidden]{display:none!important}
+@container(max-width:235px){#controlPanel .pqExportConfig .pqExportTabs{flex-wrap:wrap}#controlPanel .pqExportConfig .pqExportTabs>button{flex:1 0 auto}#controlPanel .pqExportConfig .pqvExportPair>label{font-size:calc(var(--uiFontSize,14px)*.86);gap:3px}}
+@media(pointer:coarse){#controlPanel .pqExportConfig .pqExportTabs>button,#controlPanel .pqExportConfig .pqvExportActions>button,#controlPanel .pqExportConfig .pqvExportPair input,#controlPanel .pqExportConfig .pqvExportSection>label>input{min-height:44px}}
+#controlPanel .pqExportConfig .pqvExportPair{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px}
+#controlPanel .pqExportConfig .pqvExportPair.pqvExportSingleSize{grid-template-columns:minmax(0,1fr) minmax(0,8em)}
+#controlPanel .pqExportConfig .pqvExportPair>label{display:block}
+#controlPanel .pqExportConfig .pqvExportPair input{padding:3px 2px;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqExportConfig .pqvExportSizeLabel,#controlPanel .pqExportConfig .pqvExportTimes{font-size:calc(var(--uiFontSize,14px)*.928571)}
+@container(max-width:235px){#controlPanel .pqExportConfig .pqvExportSection>label{grid-template-columns:minmax(0,1fr) minmax(0,6em)}}

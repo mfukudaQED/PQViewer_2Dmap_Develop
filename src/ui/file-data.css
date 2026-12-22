@@ -1,0 +1,56 @@
+/* SPDX-License-Identifier: MPL-2.0 — 2D File/Data layout adapted from the
+ * 3DXR 7644a0f File inspector flat sections and compact setting rows. */
+#controlPanel .pqShellContent .grp.pqFileData{padding:6px;container-type:inline-size}
+#controlPanel .pqShellContent .pqFileData>h4{border:0;cursor:default;margin:0 0 4px;padding:2px;min-height:32px}
+#controlPanel .pqFileData>h4 .grpToggle,#controlPanel .pqFileData .subTitle .subToggle{display:none!important}
+#controlPanel .pqFileData>h4>.helpBtn{width:28px;height:28px;min-width:28px;min-height:28px;border-radius:7px;color:var(--pqv-ui-accent,#7226dc)}
+#controlPanel .pqFileData .pqFileTabs{display:flex;gap:2px;padding:2px;flex-wrap:nowrap;margin:0 0 5px;background:#f4f4fc;border:1px solid var(--line,#d6d7e9);border-radius:9px;overflow:auto;scrollbar-width:thin}
+#controlPanel .pqFileData .pqFileTabs>button{flex:1 1 auto;min-width:0;white-space:nowrap;min-height:30px;line-height:1.25;border:0!important;background:transparent;padding:4px 3px;box-shadow:none;font-size:calc(var(--uiFontSize,14px)*.86);color:var(--pqv-ui-ink,#19172c);border-radius:7px}
+#controlPanel .pqFileData .pqFileTabs>button[aria-pressed=true]{background:linear-gradient(115deg,#6521d5,#9134e8)!important;color:white!important;font-weight:600}
+#controlPanel .pqFileData>.grid[data-pqv-file-layout]{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0 3px;width:auto;min-width:0}
+#controlPanel .pqFileData .pqvFileSection{display:flex;flex-direction:column;gap:6px;padding-inline:1px;min-width:0;box-sizing:border-box}
+#controlPanel .pqFileData .pqvFileSection[hidden],#controlPanel .pqFileData [hidden]{display:none!important}
+#controlPanel .pqFileData .subgrp{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:0;margin:0;border:0!important;background:transparent!important;flex-basis:auto;min-width:0}
+#controlPanel .pqFileData .subTitle{box-sizing:border-box;display:block;border:0!important;background:transparent!important;padding:0;color:var(--pqv-ui-ink,#19172c);font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;cursor:default}
+#controlPanel .pqFileData .pqvFileSplit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#controlPanel .pqFileData .pqvFileOverview{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 104px}
+#controlPanel .pqFileData .pqvFileCaption:not(.pqFramedMajorTitle){font-size:var(--uiFontSize,14px);font-weight:700;line-height:1.34;margin:0;color:var(--pqv-ui-ink,#19172c)}
+#controlPanel .pqFileData :is(.pqvFileSummary,.pqvFileNote,#datasetInfo){font-size:calc(var(--uiFontSize,14px)*.90);line-height:1.38;color:var(--pqv-ui-muted,#4d465b);overflow-wrap:anywhere;margin:0}
+#controlPanel .pqFileData .pqvFileActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+#controlPanel .pqFileData .subgrp>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9em);align-items:center;gap:5px;min-width:0;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqFileData .subgrp>label>:is(input,select){box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0;min-height:2.05em;background:#fafaff;border:1px solid #c9cce2;border-radius:6px}
+#controlPanel .pqFileData label:has(>#dataset){grid-template-columns:1fr}
+#controlPanel .pqFileData .pqvFileMatrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
+#controlPanel .pqFileData .pqvFileMatrix>label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px;align-items:center;min-width:0;white-space:nowrap}
+#controlPanel .pqFileData .pqvFileMatrix input{min-width:0;width:100%;box-sizing:border-box;text-align:center;font-variant-numeric:tabular-nums;background:#fafaff;border:1px solid #c9cce2;border-radius:6px;min-height:2.05em}
+#controlPanel .pqFileData .pqvFileActions>button,#controlPanel .pqFileData .pqvFilePrimary{min-height:2.05em;box-sizing:border-box;border-radius:7px;font-weight:650;line-height:1.25;padding:4px 7px;font-size:calc(var(--uiFontSize,14px)*.928571)}
+#controlPanel .pqFileData .pqvFilePrimary,#controlPanel .pqFileData #reloadData{background:var(--pqv-ui-soft,#f3ebff)!important;color:var(--pqv-ui-strong,#5b2f98)!important;border-color:var(--pqv-ui-line,#dacaed)!important}
+#controlPanel .pqFileData button:disabled{opacity:.5;cursor:not-allowed}
+#controlPanel .pqFileData .pqvFileQuiet,#controlPanel .pqFileData #removeDataset{background:transparent;border-color:transparent}
+#controlPanel .pqFileData .pqvFileQuiet:hover,#controlPanel .pqFileData #removeDataset:hover{background:#f2ecff}
+#controlPanel .pqFileData .pqvFileDemoList{display:grid;grid-template-columns:1fr;gap:3px;border:1px solid var(--line,#d6d7e9);border-radius:7px;padding:4px;background:#faf8ff}
+#controlPanel .pqFileData .pqvFileDemoRow{text-align:left;border:0!important;border-radius:6px;color:#372759;background:transparent;min-height:2.05em}
+#controlPanel .pqFileData .pqvFileDemoRow:hover{background:#eee5ff}
+#controlPanel .pqFileData .pqFileDetailNote{margin:3px 0;color:var(--pqv-ui-muted,#4d465b)}
+.pqFileHelp{border:1px solid #d6d7e9;color:var(--pqv-ui-ink,#19172c);background:var(--pqv-theme-panel,#fcfcff);border-radius:12px;padding:12px 14px;width:min(450px,calc(100vw - 36px));max-height:76dvh;box-shadow:0 12px 44px #26213b36;font-family:Inter,system-ui,sans-serif}
+.pqFileHelp::backdrop{background:#24223648}.pqvFileHelpHead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pqvFileHelpHead h3{margin:0;font-size:1.1em}.pqvFileHelpHead button{min-height:28px;min-width:28px;border:1px solid #d6d7e9;border-radius:7px}
+.pqvFileHelpBody section{border-top:1px solid #d6d7e9;padding:7px 0}.pqvFileHelpBody h4{margin:0 0 4px;font-size:1em}.pqvFileHelpBody p{margin:0;font-size:.92em;line-height:1.45}
+@container(max-width:235px){#controlPanel .pqFileData .pqFileTabs{flex-wrap:wrap}#controlPanel .pqFileData .pqFileTabs>button{flex:1 0 auto}#controlPanel .pqFileData .subgrp>label{grid-template-columns:minmax(0,1fr) minmax(0,7.5em)}}
+@media(pointer:coarse){#controlPanel .pqFileData .pqFileTabs>button,#controlPanel .pqFileData .pqvFilePrimary,#controlPanel .pqFileData .pqvFileActions>button,#controlPanel .pqFileData .subgrp label>:is(input,select){min-height:44px}}
+/* The shared navigator suppresses detail strips in unported panels; this one is now active. */
+#controlPanel:not(.pqNavActive) .pqFileData .pqFileTabs{display:flex!important}
+#controlPanel .pqFileData .subgrp>label:has(>#inputFormat){grid-template-columns:auto minmax(0,1fr)}
+#controlPanel .pqFileData .pqvFileOverview{flex-basis:115px}
+#controlPanel .pqFileData .pqvFileDatasetHead{gap:3px}
+#controlPanel .pqFileData .pqvFileDatasetHead .subTitle{flex:0 1 auto}
+#controlPanel .pqFileData .pqvFileDatasetHead #datasetInfo{flex:0 1 auto;text-align:right;white-space:normal}
+#controlPanel .pqFileData>h4>.helpBtn{display:inline-grid;place-items:center;padding:0}
+#controlPanel .pqFileData>h4>.helpBtn>svg{width:18px;height:18px}
+#controlPanel .pqFileData .pqvFileSummary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 5px}
+#controlPanel .pqFileData .pqFileSourceDims{white-space:nowrap}
+#controlPanel .pqFileData .pqFileSourceName{min-width:0;overflow-wrap:anywhere}
+.pqFileHelp.helpPopover{position:fixed;margin:0;z-index:2600;max-width:calc(100vw - 24px);width:min(420px,calc(100vw - 24px));box-sizing:border-box;max-height:min(60vh,560px);overflow:auto;background:var(--pqv-theme-panel,#fcfcff);box-shadow:0 10px 32px #25225433}
+.pqFileHelp .helpHead{cursor:grab;touch-action:none;user-select:none}
+.pqFileHelp .helpHead:active{cursor:grabbing}
+.pqFileHelp .helpHead button{cursor:pointer}
+@media(max-width:600px){.pqFileHelp.helpPopover{max-height:min(45vh,calc(100vh - 28px))}}

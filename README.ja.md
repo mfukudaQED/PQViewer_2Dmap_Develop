@@ -1,4 +1,6 @@
-# PQViewer (2Dmap)
+# PQViewer 2Dmap
+
+**Develop preview · v0.4.0-dev.1**
 
 [English](README.md)
 
@@ -12,7 +14,7 @@
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-http://localhost:8000/ を開く。Demoではscalar、contour、vector、tensor、multiplotの5種を選択。Openでデータを読み込む。Plot Managerで追加・複製・削除・選択、列数と間隔を調整。右上の歯車でControl Panelを開閉、Ctrl/Cmd＋歯車で別窓化。Basic / Advanced / Expertは設定の表示のみを切り替える。虫眼鏡で全レベルの検索、名称前の+/−で折りたたむ。
+http://localhost:8000/ を開く。Demoではscalar、contour、vector、tensor、multiplotの5種を選択。Openでデータを読み込む。Plot Managerで追加・複製・削除・選択、列数と間隔を調整。Control Panelを開き、Quick AccessのCustomizeでショートカットの表示・順序を変更。左のナビゲーションから個別プラグインを選択。Control PanelボタンのCtrl/Cmdクリックで別窓化。Basic / Advanced / Expertは設定の表示のみを切り替える。虫眼鏡で全レベルの検索。
 
 Dataのformatを指定する。XYZは座標と値、vectorは座標とvx,vy、tensorは座標とTxx,Txy,Tyy（対称2D）。それぞれユークリッドノルム、フロベニウスノルムをmap表示。欠損はmask、0は有効値。Matrixは起点・刻みを指定。非等間隔/散在点は未対応。CSV出力は描画対象のスカラー値であり、元の全ベクトル/テンソル成分ではない。
 
@@ -28,12 +30,14 @@ Revision 08ではControl Panelのヘッダー・詳細度・展開検索欄を�
 
 PDFはmap/colorbarをラスター、等高線・glyph・軸・文字・MathJax数式をベクトルとして保持する。ページ幅mm、画素寸法を指定できる。通常文字はPDF標準フォント、任意Unicode文字/埋込フォントは未保証。SVGファイル出力なし。
 
-v0.3.0 (M3c)。PC Chromium・タッチエミュレーション・別窓確認済み。実機iOS/Safari・上限負荷は未検証。ライブ連携は対応3DXRを使用。2Dmap単独のCube/FieldCube読込、双方向選択同期は未対応。
+v0.4.0-dev.1は3DXRと統一したUIの開発候補。従来のv0.3.0はPC Chromium・タッチエミュレーション・別窓確認済み。今回のUIはDOM・数値回帰試験済みで、実ブラウザ・実機確認は今後行う。詳細は[Release Notes](RELEASE_NOTES.md)。ライブ連携は対応3DXRを使用。2Dmap単独のCube/FieldCube読込、双方向選択同期は未対応。
 
-GitHub Pagesは公開用mainをpush後、Settings → Pages → GitHub Actionsを選択し、既存Deploy PQViewer 2Dmapを実行する。
+DevelopのGitHub PagesはDevelopリポジトリのmainをpush後、Settings → Pages → GitHub Actionsを選択し、Deploy PQViewer 2Dmap Developを実行する。予定URL: https://mfukudaqed.github.io/PQViewer_2Dmap_Develop/ 。[Stable](https://mfukudaqed.github.io/PQViewer_2Dmap/)とは独立。
 
 [ライセンス](LICENSE) · [第三者通知](THIRD_PARTY_NOTICES.md)
 
 ## ライブ断面連携・ベクトル／テンソル表示
 
 2Dmap単独でもカラーマップ成分を選び、glyphとは独立に設定可能。ベクトルの長さは大きさ比例／一定長、色は大きさ／固定色を選択できる。対応3DXR plugin-preview-v2-09のSliceからShow alongside 3DまたはOpen linked 2D plotを選ぶと、同一originの2Dmapが中間Field2D JSONなしで断面を受信し、作図設定を保持して追従する。本解像度確定後にPNG/PDF/CSV出力可能。Cube/FieldCube自体の読込は3DXR側で行う。モバイル実機・XRでの連携は未確認。
+
+Developは従来のLive Sliceプロトコルと親ページ検証を保持する。独立したDevelop同士の接続確認は別工程とする。
