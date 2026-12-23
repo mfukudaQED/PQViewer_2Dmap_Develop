@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: MPL-2.0 — tutorial uses the shared PQViewer chrome. */
+.pqTutorialSpot{
+ position:fixed;z-index:2147483645;pointer-events:none;box-sizing:border-box;
+ border:2px solid var(--pqv-ui-accent,#7226dc);border-radius:10px;
+ box-shadow:0 0 0 9999px rgba(20,17,38,.16),0 0 0 3px color-mix(in srgb,var(--pqv-ui-accent,#7226dc) 24%,transparent);
+}
+.pqTutorialSpot[hidden],#guideDialog:not([open]){display:none!important}
+#guideDialog[open]{
+ display:block;position:fixed;inset:auto;z-index:2147483646;box-sizing:border-box;
+ width:min(330px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto;
+ margin:0;padding:12px 14px 14px;border:1px solid var(--pqv-ui-line,#d6d7e9);
+ border-top:3px solid var(--pqv-ui-accent,#7226dc);border-radius:13px;
+ box-shadow:0 12px 34px #25225432;color:var(--pqv-ui-ink,#19172c);
+ background:var(--pqv-theme-panel,#fcfcff);font-family:var(--uiFont,system-ui);font-size:var(--uiFontSize,14px);
+ line-height:1.5;overflow-wrap:anywhere;
+}
+.pqTutorialHeader{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pqTutorialEyebrow{font-weight:700;color:var(--pqv-ui-accent,#7226dc)}
+#guideProgress{font-size:.85em;color:var(--pqv-ui-muted,#776e89);font-variant-numeric:tabular-nums}
+#guideDialog button{
+ min-height:2em;border:1px solid var(--pqv-ui-line,#d6d7e9);border-radius:7px;
+ padding:.25em .8em;background:var(--pqv-ui-surface,#fff);color:var(--pqv-ui-ink,#19172c);font:inherit;
+}
+#guideDialog button:focus-visible{outline:2px solid var(--pqv-ui-accent,#7226dc);outline-offset:2px}
+#guideDialog button:disabled{opacity:.42;cursor:default}
+#guideDialog #guideClose{margin-left:auto;background:transparent;border-color:transparent;padding:0;min-width:2em;font-size:1.3em;line-height:1}
+#guideMeter{display:block;width:100%;height:4px;appearance:none;border:0;accent-color:var(--pqv-ui-accent,#7226dc);border-radius:9px;overflow:hidden}
+#guideMeter::-webkit-progress-bar{background:var(--pqv-ui-soft,#f2ecff)}
+#guideMeter::-webkit-progress-value{background:var(--pqv-ui-accent,#7226dc)}
+#guideMeter::-moz-progress-bar{background:var(--pqv-ui-accent,#7226dc)}
+#guideTitle{font-size:1.2em;line-height:1.3;margin:11px 0 6px;font-weight:700}
+#guideBody{margin:0 0 12px}
+#guideHint{margin:8px 0;font-size:.9em;color:var(--pqv-ui-muted,#776e89)}
+.pqTutorialActions{display:flex;gap:8px;justify-content:flex-end}
+#guideDialog #guideNext{background:#7226dc;color:#fff;border-color:#7226dc;font-weight:600;min-width:5.5em}
+body[data-theme=dark] #guideDialog #guideNext{background:#b48ef9;color:#20142f;border-color:#b48ef9}
+@media(max-width:760px),(pointer:coarse){
+ #guideDialog button{min-height:44px}
+ #guideDialog #guideClose{min-width:44px;min-height:44px}
+}

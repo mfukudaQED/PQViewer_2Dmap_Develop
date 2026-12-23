@@ -11,6 +11,7 @@ import {connectLiveSlice,liveToken} from "./src/plot/live-slice-link.js";
 import {mountShell} from "./src/ui/shell.js";
 import {mountWelcome} from "./src/ui/welcome.js";
 import {mountToolbar} from "./src/ui/toolbar.js";
+import {mountTutorial} from "./src/ui/tutorial.js";
 
 const $=id=>document.getElementById(id),main=$("main"),panel=$("controlPanel"),plotGrid=$("plotGrid"),status=$("status"),file=$("file");
 const refs=Object.fromEntries([...panel.querySelectorAll("[id]")].map(e=>[e.id,e]));
@@ -428,25 +429,6 @@ function searchShortcut(e){if((e.ctrlKey||e.metaKey)&&e.key==="/"){e.preventDefa
 document.addEventListener("keydown",searchShortcut);panel.addEventListener("keydown",e=>{if(panel.ownerDocument!==document)searchShortcut(e);});
 function shortcuts(){alert("Wheel: zoom • Shift+wheel: pan\nDrag: pan or rectangle (Drag mode)\nRight drag: pan • double-click / R: fit\nZ: xy zoom, X/Y: axis zoom, O: off\nC: crosshair, M: clear marks, P: PNG\nCtrl+/: search controls\n?: shortcuts\nText boxes: drag / rotate / resize handles");}
 $("shortcuts").onclick=shortcuts;
-const guideSteps=[
- ["Data","Open or drop regular XYZ/Matrix/Field2D data. Multiple files appear in Datasets. Check the physical quantity and units."],
- ["Color Map","Choose the palette, normalization and range. For a series comparison use fixed ranges or shared colors."],
- ["Axes / Colorbars","Adjust figure geometry, label text, TeX, ticks and independent colorbars. Use Expert or the search box for detailed controls."],
- ["Text box","Add annotations and drag the text or its rotation/resize handles. Selection handles are not exported."],
- ["Plot Manager","Arrange up to eight panels; zero row/column means automatic placement. Set independent horizontal/vertical gaps."],
- ["Animation / Playback","Switch or play loaded datasets in order; use matching coordinate units and fixed color range when comparing frames."],
- ["Export","Export PNG or hybrid PDF. Save config to reuse plot settings, and Save style for style-only reuse."]
-];
-let guideIndex=0;
-function showGuide(index){
- guideIndex=Math.max(0,Math.min(guideSteps.length-1,index));const [heading,body]=guideSteps[guideIndex];
- $("guideTitle").textContent=(guideIndex+1)+"/"+guideSteps.length+" — "+heading;$("guideBody").textContent=body;
- $("guidePrev").disabled=guideIndex===0;$("guideNext").textContent=guideIndex===guideSteps.length-1?"Done":"Next";
-}
-$("guide").onclick=()=>{showGuide(0);$("guideDialog").showModal();};
-$("guidePrev").onclick=()=>showGuide(guideIndex-1);
-$("guideNext").onclick=()=>{if(guideIndex===guideSteps.length-1)$("guideDialog").close();else showGuide(guideIndex+1);};
-$("guideClose").onclick=()=>$("guideDialog").close();
 
 function viewerShortcut(e){if(e.ctrlKey||e.metaKey||e.altKey||e.target?.closest?.("input,select,textarea,button,[contenteditable]"))return;
  const key=e.key.toLowerCase();if(!active)return;
@@ -566,6 +548,7 @@ shell=mountShell({panel,groups,subs,detailItems,folds,subfolds,refs,setSearchOpe
 shell.applyDetail(detail);
 welcome=mountWelcome({linkedMode});
 mountToolbar({linkedMode,openPanel:key=>shell.open(key)});
+mountTutorial({panel,openPanel:key=>shell.open(key),linkedMode});
 addPlot();
 if(linkedMode)startLinkedPlot();
 if(globalThis.MathJax?.startup?.promise)globalThis.MathJax.startup.promise.then(()=>{for(const p of plots){p.renderer.axisKey=null;p.renderer.schedule();}}).catch(()=>say("MathJax unavailable; plain-text labels remain supported."));

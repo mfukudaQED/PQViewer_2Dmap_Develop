@@ -4,6 +4,8 @@ Development preview of the unified PQViewer interface. The stable v0.3.0 release
 
 ## Highlights
 
+- Interactive Tutorial aligned with the shared UI, linked Slice and standalone modes; themed step cards, visible target highlighting and keyboard/touch navigation.
+
 - Shared 3DXR-style welcome card, compact header, toolbar, plugin navigation, Quick Access and customizable browser-local shortcut order.
 - Unified inspector design across all 15 panels, with All tabs, clearly separated sections and framed detail groups.
 - Visible primary toggles, compact controls, unified typography and light/dark themes.
