@@ -57,7 +57,8 @@ function refreshPalette(){refs.paletteSample.style.background="linear-gradient(9
 // Keep auto labels visible in the controls while preserving custom labels.
 function labelsFor(d){
  const u=d.descriptor.coordinates.unit,unit=u==="unknown"||!u?"":(u==="Å"||u==="Å")?" (Å)":" ("+u+")";
- const [x,y]=d.descriptor.source?.linked?["$u$","$v$"]:["$x$","$y$"];return {xLabel:x+unit,yLabel:y+unit};
+ // x and y are plot-axis labels, not a change to the physical slice basis.
+ return {xLabel:"$x$"+unit,yLabel:"$y$"+unit};
 }
 function withLabels(p,d,oldData=null){const q={...p},auto=labelsFor(d),old=oldData?labelsFor(oldData):{};
  for(const k of ["xLabel","yLabel"])if(!q[k]||q[k]===old[k])q[k]=auto[k];
