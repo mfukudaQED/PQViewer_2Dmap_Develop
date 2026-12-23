@@ -131,3 +131,41 @@ body.popout #main #controlPanel[open]{width:100%;max-width:none;min-width:0;heig
  width:max(18px,calc(var(--uiFontSize,14px)*1.28));
  height:max(18px,calc(var(--uiFontSize,14px)*1.28));
 }
+
+/* Linked 2Dmap chrome uses a single compact row; standalone viewer is unchanged. */
+body.pqLinked {margin:8px;color:var(--pqv-ui-ink)}
+body.pqLinked #titleRow{height:auto;min-height:30px;gap:5px;flex-wrap:nowrap;margin:0 0 6px;align-items:center;z-index:101}
+body.pqLinked #liveSliceBar{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+body.pqLinked #liveSliceBar>select{flex:1;min-width:0;max-width:100%;height:30px;box-sizing:border-box;padding:2px 5px;font-size:calc(var(--uiFontSize,14px)*.92857);border:1px solid var(--pqv-ui-line);border-radius:7px;color:var(--pqv-ui-ink);background:var(--pqv-ui-surface);text-overflow:ellipsis}
+body.pqLinked #headerActions{margin:0;gap:5px}
+body.pqLinked #titleRow .pqcaPanelIconBtn{width:30px;height:30px;flex:none;border:1px solid var(--pqv-ui-line);border-radius:7px;box-shadow:none;background:var(--pqv-ui-surface);color:var(--pqv-ui-ink);padding:4px}
+body.pqLinked #titleRow .pqcaPanelIconBtn svg{width:19px;height:19px}
+body.pqLinked #titleRow .pqcaPanelIconBtn.active{background:var(--pqv-ui-active-bg);color:var(--pqv-ui-accent)}
+body.pqLinked #titleRow .pqcaPanelIconBtn[hidden]{display:none!important}
+body.pqLinked .pqLiveInfo{position:relative;flex:none;min-width:0}
+body.pqLinked .pqLiveBadge{display:flex;align-items:center;gap:5px;min-height:30px;font-size:calc(var(--uiFontSize,14px)*.92857);font-weight:650;padding:0 4px;cursor:pointer;list-style:none}
+body.pqLinked .pqLiveBadge::-webkit-details-marker{display:none}
+body.pqLinked .pqLiveBadge:hover{background:var(--pqv-ui-soft);border-radius:6px}
+body.pqLinked .pqLiveDot{width:8px;height:8px;border-radius:50%;background:#9996a3;flex:none}
+body.pqLinked .pqLiveBadge[data-quality=full] .pqLiveDot{background:#269669}
+body.pqLinked .pqLiveBadge:is([data-quality=pending],[data-quality=preview]) .pqLiveDot{background:#d99125}
+body.pqLinked .pqLiveBadge:is([data-quality=error],[data-quality=closed]) .pqLiveDot{background:#b84b56}
+body.pqLinked .pqLiveInfoPage{position:absolute;top:calc(100% + 5px);left:0;z-index:200;width:min(250px,calc(100vw - 20px));display:grid;gap:7px;padding:10px;border:1px solid var(--pqv-ui-line);border-radius:9px;background:var(--pqv-ui-surface);box-shadow:0 5px 18px #24203324;overflow-wrap:anywhere;font-size:calc(var(--uiFontSize,14px)*.92857)}
+body.pqLinked .pqLiveInfoPage a{color:var(--pqv-ui-accent);padding-top:6px;border-top:1px solid var(--pqv-ui-line)}
+body.pqLinked #plotWrap>#topChrome[hidden]{margin:0!important}
+body.pqLinkedEmbedded:has(#controlPanel:not([open])){display:flex;flex-direction:column;height:calc(100dvh - 16px);min-height:0}
+body.pqLinkedEmbedded:has(#controlPanel:not([open])) #main.mainBottom{height:auto;flex:1;min-height:0}
+body.pqLinkedEmbedded:has(#controlPanel:not([open])) #main.mainBottom #plotWrap,body.pqLinkedEmbedded:has(#controlPanel:not([open])) #main.mainBottom #plotStage,body.pqLinkedEmbedded:has(#controlPanel:not([open])) #main.mainBottom .pqPlotScroll{min-height:0}
+body.pqLinkedEmbedded:has(#controlPanel:not([open])) #main.mainBottom #plotGrid.pqAutoSize{height:100%!important;min-height:0!important;flex:1}
+body.pqLinkedEmbedded #main #controlPanel:not([open]){display:none!important}
+@media(max-width:360px){
+ body.pqLinked #titleRow{flex-wrap:wrap;row-gap:4px;justify-content:flex-end}
+ body.pqLinked #liveSliceBar{flex-basis:100%}
+}
+@media(pointer:coarse){
+ body.pqLinked #titleRow .pqcaPanelIconBtn{width:44px;height:44px}
+ body.pqLinked #liveSliceBar>select{height:44px}
+ body.pqLinked .pqLiveBadge{min-height:44px}
+ body.pqLinked #titleRow{flex-wrap:wrap;justify-content:flex-end}
+ body.pqLinked #liveSliceBar{flex-basis:100%}
+}

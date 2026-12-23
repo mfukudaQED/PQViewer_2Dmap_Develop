@@ -570,25 +570,37 @@ addPlot();
 if(linkedMode)startLinkedPlot();
 if(globalThis.MathJax?.startup?.promise)globalThis.MathJax.startup.promise.then(()=>{for(const p of plots){p.renderer.axisKey=null;p.renderer.schedule();}}).catch(()=>say("MathJax unavailable; plain-text labels remain supported."));
 function startLinkedPlot(){
- const bar=document.createElement("div");bar.className="bar";bar.id="liveSliceBar";
- const label=document.createElement("label");label.textContent="Linked map data ";const select=document.createElement("select");select.disabled=true;select.setAttribute("aria-label","Linked map data");label.append(select);
+ const bar=document.createElement("div");bar.id="liveSliceBar";
+ const info=document.createElement("details");info.className="pqLiveInfo";
+ const badge=document.createElement("summary");badge.className="pqLiveBadge";badge.innerHTML='<span class="pqLiveDot" aria-hidden="true"></span><span>2Dmap</span>';badge.title="Linked Slice status";badge.setAttribute("aria-label","Linked Slice status");
+ const infoPage=document.createElement("div");infoPage.className="pqLiveInfoPage";
+ const title=document.createElement("strong");title.textContent="Linked Slice";
  const stateLabel=document.createElement("span");stateLabel.setAttribute("role","status");stateLabel.textContent="Waiting for 3DXR…";
  const standalone=document.createElement("a");standalone.href=new URL("index.html",location.href).href;standalone.target="_blank";standalone.rel="noopener";standalone.textContent="Open standalone 2Dmap";
- const dock=document.createElement("button");dock.type="button";dock.textContent="Dock in 3DXR";dock.hidden=window.parent!==window;dock.disabled=true;
- bar.append(label,stateLabel,dock,standalone);$("topChrome").before(bar);
+ infoPage.append(title,stateLabel,standalone);info.append(badge,infoPage);
+ const select=document.createElement("select");select.disabled=true;select.setAttribute("aria-label","Linked map data");select.title="Linked map data";
+ const action=(title,paths)=>{const b=document.createElement("button");b.type="button";b.className="pqcaPanelIconBtn pqLiveAction";b.title=title;b.setAttribute("aria-label",title);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';return b;};
+ const dock=action("Dock in 3DXR",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 5v14"/>');dock.hidden=window.parent!==window;dock.disabled=true;
+ const pop=action("Separate linked window",'<path d="M13 4h7v7m0-7-9 9m-1-8H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/>');pop.hidden=true;
+ const closeButton=action("Close linked 2Dmap",'<path d="m6 6 12 12M18 6 6 18"/>');closeButton.hidden=true;
+ bar.append(info,select);$("titleRow").prepend(bar);$("titleRow").append(dock,pop,closeButton);
+ document.body.classList.toggle("pqLinkedEmbedded",window.parent!==window);
+ document.addEventListener("pointerdown",e=>{if(info.open&&!info.contains(e.target))info.open=false;});
+ info.addEventListener("keydown",e=>{if(e.key==="Escape"){info.open=false;badge.focus();}});
  if(window.parent!==window){refs.panelPos.value="bottom";refs.panelPos.onchange();panel.open=false;updatePanel();}
  $("drop").hidden=true;$("openFile").disabled=true;$("demo").disabled=true;file.disabled=true;
  for(const id of ["addPlot","dupPlot","delPlot","dataset","removeDataset","generateField","transformField","reloadData","animPlay","animPrev","animNext","animFrame","animExport"])if(refs[id])refs[id].disabled=true;
  plotGrid.style.visibility="hidden";
  function setState(quality,generation,message){
-  liveState={quality,generation};stateLabel.textContent=message;
+  liveState={quality,generation};stateLabel.textContent=message;badge.dataset.quality=quality;badge.title=message;badge.setAttribute("aria-label","Linked Slice status: "+message);
   for(const b of [$("png"),$("pdf"),refs.csv])b.disabled=quality!=="full";
  }
  setState("waiting",0,"Waiting for 3DXR…");
  let pendingStyle=null,lastStyle=null;
  const link=connectLiveSlice({
   onStyle(value){try{pendingStyle=styleOnly(checkedSettings({...settings,...value}));}catch(e){say("Linked style not restored: "+e.message);}},
-  onCatalog(channels,selected){automationChannels=channels.map(({id,label})=>({id,label}));select.replaceChildren(...channels.map(c=>option(c.id,c.label)));select.value=selected;select.disabled=false;dock.disabled=false;},
+  onCatalog(channels,selected){automationChannels=channels.map(({id,label})=>({id,label}));select.replaceChildren(...channels.map(c=>option(c.id,c.label)));select.value=selected;select.title=select.selectedOptions[0]?.textContent||"Linked map data";select.disabled=false;dock.disabled=false;},
+  onChrome(){pop.hidden=false;closeButton.hidden=false;},
   onPending(quality,generation){setState("pending",generation,quality==="preview"?"Updating preview…":"Updating full Slice…");},
   onResult(d,quality,generation,thinning){
    // Preserve the plot's settings and viewport; never add frames to the dataset list.
@@ -604,7 +616,7 @@ function startLinkedPlot(){
   onError(message){setState("error",liveState.generation,"Linked Slice unavailable: "+message);},
   onClose(){select.disabled=true;dock.disabled=true;liveStyleSink=null;setState("closed",liveState.generation,"Disconnected · last image is not current");}
  });
- automationSelect=id=>link?.select(id);select.onchange=()=>automationSelect(select.value);dock.onclick=()=>link?.dock();
+ automationSelect=id=>{if(!automationChannels.some(c=>c.id===id))return;select.value=id;select.title=select.selectedOptions[0]?.textContent||"Linked map data";link?.select(id);};select.onchange=()=>automationSelect(select.value);dock.onclick=()=>link?.dock();pop.onclick=()=>link?.window();closeButton.onclick=()=>link?.disconnect();
  if(link)liveStyleSink=()=>{const value=styleOnly(settings),key=JSON.stringify(value);if(key!==lastStyle){lastStyle=key;link.style(value);}};
 }
 

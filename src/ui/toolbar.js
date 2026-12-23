@@ -32,7 +32,8 @@ export function mountToolbar({linkedMode=false,openPanel}={}){
  function row(p,label,glyph,action,source,cls="pqvQuickMenuRow",extraDisabled){const b=button(null,label,glyph,cls);b.append(make("span","",label));b.onclick=()=>{if(b.disabled)return;action();show(null,true);};if(source)proxy(b,source,extraDisabled);p.append(b);return b;}
  function act(p,label,glyph,id,cls,extraDisabled){const source=src(id);return row(p,label,glyph,()=>source?.click(),source,cls,extraDisabled);}
  const open=shell(op,"Open","pqvActionMenu pqvCompactMenu"),openPage=make("div","pqvDemoMenuPage"),demoPage=make("div","pqvDemoMenuPage");demoPage.id="pqvDemoOptions";demoPage.hidden=true;open.append(openPage,demoPage);heading(openPage,"Open");
- act(openPage,"Open files",icons.open,"openFile",undefined,()=>linkedMode);
+ if(linkedMode)row(openPage,"Open standalone 2Dmap",icons.open,()=>window.open(new URL("index.html",location.href).href,"_blank","noopener"));
+ else act(openPage,"Open files",icons.open,"openFile");
  const demoRow=button(null,"Demo",icons.play,"pqvQuickMenuRow");demoRow.append(make("span","","Demo"));demoRow.setAttribute("aria-controls",demoPage.id);demoRow.setAttribute("aria-expanded","false");openPage.append(demoRow);proxy(demoRow,src("demo"),()=>linkedMode);
  act(openPage,"Load config",icons.config,"loadConfig");act(openPage,"Tutorial",icons.help,"guide");
  const back=button(null,"Back",icons.back,"pqvQuickMenuRow");back.append(make("span","","Back"));demoPage.append(back);
